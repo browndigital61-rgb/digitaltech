@@ -1,0 +1,8269 @@
+<!DOCTYPE html>
+
+<html lang="sw">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<meta name="theme-color" content="#120C07" />
+
+<meta name="mobile-web-app-capable" content="yes" />
+
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+<meta name="apple-mobile-web-app-title" content="Swahili Digital" />
+
+<title>Swahili Digital - Pata Fursa Mtandaoni</title>
+
+<link id="pwa-manifest-link" rel="manifest" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<script>
+
+window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+
+</script>
+
+<script defer src="/_vercel/speed-insights/script.js"></script>
+
+<script>
+
+(function setupInlinePwaManifest() {
+
+const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#120C07"/><rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#D4AF37" stroke-width="12"/><circle cx="256" cy="256" r="132" fill="#21170E" stroke="#D4AF37" stroke-width="10"/><text x="256" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="120" font-weight="900" fill="#D4AF37">SD</text></svg>`;
+
+const iconUrl = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(iconSvg)));
+
+const manifestData = {
+
+name: "Swahili Digital - Pata Fursa Mtandaoni",
+
+short_name: "Swahili Digital",
+
+description: "Pata kipato mtandaoni, chati na wageni, na fanya kazi za kila siku.",
+
+start_url: "./",
+
+scope: "./",
+
+display: "standalone",
+
+background_color: "#120C07",
+
+theme_color: "#120C07",
+
+orientation: "portrait",
+
+icons: [
+
+{
+
+src: iconUrl,
+
+sizes: "192x192",
+
+type: "image/svg+xml",
+
+purpose: "any"
+
+},
+
+{
+
+src: iconUrl,
+
+sizes: "512x512",
+
+type: "image/svg+xml",
+
+purpose: "any maskable"
+
+}
+
+]
+
+};
+
+const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+
+const manifestUrl = URL.createObjectURL(blob);
+
+const linkEl = document.getElementById("pwa-manifest-link");
+
+if (linkEl) linkEl.href = manifestUrl;
+
+
+
+let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+
+if (!appleIcon) {
+
+appleIcon = document.createElement("link");
+
+appleIcon.rel = "apple-touch-icon";
+
+document.head.appendChild(appleIcon);
+
+}
+
+appleIcon.href = iconUrl;
+
+})();
+
+</script>
+
+<script>
+
+tailwind.config = {
+
+theme: {
+
+extend: {
+
+colors: {
+
+darkBg: "#120C07",
+
+cardBg: "#21170E",
+
+cardHover: "#2D2014",
+
+borderCol: "#3E2B1C",
+
+accentGold: "#D4AF37",
+
+accentOrange: "#E25822"
+
+}
+
+}
+
+}
+
+};
+
+</script>
+
+<style>
+
+body {
+
+background-color: #120C07;
+
+color: #FFFFFF;
+
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+}
+
+
+
+@keyframes pulseDot {
+
+0%, 100% { transform: scale(1); opacity: 1; }
+
+50% { transform: scale(1.25); opacity: 0.7; }
+
+}
+
+.online-dot-pulse {
+
+animation: pulseDot 1.6s infinite;
+
+}
+
+
+
+@keyframes welcomeGlow {
+
+0%, 100% {
+
+text-shadow: 0 0 8px rgba(212, 175, 55, 0.55), 0 0 18px rgba(253, 224, 71, 0.35);
+
+}
+
+50% {
+
+text-shadow: 0 0 14px rgba(212, 175, 55, 0.95), 0 0 28px rgba(74, 222, 128, 0.55);
+
+}
+
+}
+
+.welcome-glow-text {
+
+background: linear-gradient(90deg, #FDE047, #D4AF37, #4ADE80, #FDE047);
+
+background-size: 200% auto;
+
+-webkit-background-clip: text;
+
+-webkit-text-fill-color: transparent;
+
+animation: welcomeGlow 2.4s ease-in-out infinite;
+
+}
+
+
+
+@keyframes ctaBeaconPulse {
+
+0%, 100% {
+
+transform: scale(1);
+
+box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65), 0 6px 20px rgba(212, 175, 55, 0.3);
+
+}
+
+50% {
+
+transform: scale(1.015);
+
+box-shadow: 0 0 0 8px rgba(212, 175, 55, 0), 0 10px 28px rgba(212, 175, 55, 0.55);
+
+}
+
+}
+
+.cta-beacon-btn {
+
+animation: ctaBeaconPulse 2s infinite;
+
+}
+
+
+
+@keyframes installPulse {
+
+0%, 100% {
+
+transform: translateY(0);
+
+box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
+
+}
+
+50% {
+
+transform: translateY(-2px);
+
+box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+
+}
+
+}
+
+.install-beacon-btn {
+
+animation: installPulse 2.2s infinite;
+
+}
+
+
+
+@keyframes smsSlideIn {
+
+0% { transform: translateY(-120%); opacity: 0; }
+
+100% { transform: translateY(0); opacity: 1; }
+
+}
+
+@keyframes smsSlideOut {
+
+0% { transform: translateY(0); opacity: 1; }
+
+100% { transform: translateY(-120%); opacity: 0; }
+
+}
+
+.sms-slide-in {
+
+animation: smsSlideIn 0.35s ease-out forwards;
+
+}
+
+.sms-slide-out {
+
+animation: smsSlideOut 0.3s ease-in forwards;
+
+}
+
+
+
+@keyframes splashFadeOut {
+
+0% { opacity: 1; transform: scale(1); }
+
+100% { opacity: 0; transform: scale(1.03); }
+
+}
+
+.splash-fade-out {
+
+animation: splashFadeOut 0.65s ease-in-out forwards;
+
+}
+
+
+
+@keyframes celebrationPop {
+
+0% { transform: scale(0.95); opacity: 0.4; }
+
+100% { transform: scale(1); opacity: 1; }
+
+}
+
+.celebration-banner-anim {
+
+animation: celebrationPop 0.4s ease-out forwards;
+
+}
+
+
+
+@keyframes confettiFall {
+
+0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+
+100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+
+}
+
+.login-confetti-piece {
+
+position: fixed;
+
+top: -12px;
+
+width: 10px;
+
+height: 14px;
+
+border-radius: 2px;
+
+z-index: 120;
+
+pointer-events: none;
+
+animation: confettiFall linear forwards;
+
+}
+
+
+
+@keyframes marqueeSlide {
+
+0% { transform: translateX(100%); }
+
+100% { transform: translateX(-100%); }
+
+}
+
+.support-marquee-track {
+
+display: inline-block;
+
+white-space: nowrap;
+
+animation: marqueeSlide 18s linear infinite;
+
+}
+
+.support-marquee-wrap:hover .support-marquee-track {
+
+animation-play-state: paused;
+
+}
+
+
+
+@keyframes timerTickPulse {
+
+0%, 100% { transform: scale(1); }
+
+50% { transform: scale(1.04); }
+
+}
+
+.timer-moving-pulse {
+
+animation: timerTickPulse 1s ease-in-out infinite;
+
+}
+
+</style>
+
+</head>
+
+<body class="bg-darkBg text-white min-h-screen text-[15px] leading-relaxed selection:bg-accentGold selection:text-darkBg">
+
+
+
+<!-- VOICE NOTE YA MAELEKEZO (WEKA ./maelekezo.mp3 AU LINKI KWENYE WELCOME_VOICE_URL) -->
+
+<audio id="background-voice-audio" src="./maelekezo.mp3" preload="auto"></audio>
+
+
+
+<!-- SPLASH SCREEN -->
+
+<div id="bonga-splash-screen" onclick="skipSplashScreen()" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#1A1109] via-[#120C07] to-[#26190D] flex flex-col items-center justify-center p-6 text-center cursor-pointer">
+
+<div class="max-w-md w-full bg-cardBg/95 border border-accentGold/40 rounded-3xl p-8 shadow-2xl space-y-6">
+
+<div class="w-16 h-16 mx-auto rounded-2xl bg-accentGold/15 border border-accentGold/40 flex items-center justify-center text-accentGold text-3xl shadow-lg">
+
+<i class="fa-solid fa-coins"></i>
+
+</div>
+
+<h1 id="splash-welcome-heading" class="text-2xl sm:text-3xl font-extrabold welcome-glow-text min-h-[2.5rem]"></h1>
+
+<p id="splash-sub-heading" class="text-base sm:text-lg font-semibold text-green-400 min-h-[1.75rem]"></p>
+
+<div class="pt-2">
+
+<button type="button" onclick="event.stopPropagation(); skipSplashScreen();" class="px-5 py-3 rounded-xl bg-accentGold text-darkBg font-extrabold text-sm hover:bg-opacity-90 transition shadow-lg">
+
+Ingia Kwenye Dashboard →
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE OVERLAY VEIL -->
+
+<div id="page-cover-veil" onclick="closeBackdropOverlays()" class="fixed inset-0 bg-black/70 z-30 hidden"></div>
+
+
+
+<!-- CHAT DURATION PICKER MODAL (MINUTES & SPLIT PAYOUT) -->
+
+<div id="chat-duration-modal" class="fixed inset-0 z-[82] bg-black/80 flex items-center justify-center p-4 hidden">
+
+<div class="bg-cardBg border-2 border-accentGold/70 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-borderCol pb-3">
+
+<div class="flex items-center gap-3 min-w-0">
+
+<img id="duration-modal-photo" src="" alt="Partner" class="w-11 h-11 rounded-full object-cover border border-accentGold shrink-0">
+
+<div class="min-w-0">
+
+<h3 id="duration-modal-title" class="text-sm sm:text-base font-extrabold text-accentGold truncate">Chagua Muda wa Chat</h3>
+
+<p id="duration-modal-subtitle" class="text-xs text-gray-300 truncate"></p>
+
+</div>
+
+</div>
+
+<button type="button" onclick="closeChatDurationModal()" class="text-gray-300 hover:text-white p-1">
+
+<i class="fa-solid fa-xmark text-base"></i>
+
+</button>
+
+</div>
+
+
+
+<p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+
+Chagua muda unaotaka kuchat na mgeni huyu. Malipo yamegawanywa kulingana na dakika ulizochagua:
+
+</p>
+
+
+
+<div id="chat-duration-options" class="space-y-2.5"></div>
+
+</div>
+
+</div>
+
+
+
+<!-- LOGIN CONGRATULATIONS TOAST -->
+
+<div id="login-congrats-toast" class="fixed top-4 right-4 z-[90] max-w-sm w-[calc(100%-2rem)] bg-gradient-to-r from-emerald-950 to-cardBg border-2 border-green-400 rounded-2xl p-4 shadow-2xl hidden">
+
+<div class="flex items-start justify-between gap-3">
+
+<div class="space-y-1.5">
+
+<div id="login-congrats-heading" class="text-sm sm:text-base font-extrabold text-green-300"></div>
+
+<p class="text-xs sm:text-sm text-gray-200 leading-relaxed">Unaweza kuanza kazi, kuposti bidhaa, na kutoa salio lako sasa.</p>
+
+</div>
+
+<button type="button" onclick="hideLoginCongratsToast()" class="text-gray-300 hover:text-white text-sm">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- TOP BANNER (TAARIFA YA ACCOUNT / BONUS / M-PESA MESSAGE) -->
+
+<div id="top-mpesa-banner" class="fixed top-2.5 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-xl z-[95] bg-[#24262B] border border-[#494D56] rounded-xl px-3.5 py-2.5 shadow-xl hidden">
+
+<div class="flex items-start justify-between gap-2.5">
+
+<div class="flex items-start gap-2.5 flex-1 min-w-0">
+
+<div id="top-mpesa-icon-box" class="w-8 h-8 rounded-full bg-[#353840] border border-[#565A64] flex items-center justify-center text-accentGold shrink-0 mt-0.5">
+
+<i id="top-mpesa-icon" class="fa-solid fa-user text-xs"></i>
+
+</div>
+
+<div class="space-y-1 flex-1 min-w-0">
+
+<div id="top-mpesa-header-row" class="flex items-center justify-between gap-2">
+
+<div id="top-mpesa-banner-title" class="text-xs font-extrabold text-white tracking-wide truncate">
+
+SWAHILI DIGITAL • TAARIFA YA ACCOUNT
+
+</div>
+
+<span id="top-mpesa-banner-time" class="text-[10px] font-mono text-gray-400 shrink-0">Sasa hivi</span>
+
+</div>
+
+<p id="top-mpesa-banner-body" class="text-xs text-gray-100 leading-snug"></p>
+
+<div id="top-mpesa-banner-action" class="pt-1 hidden">
+
+<button type="button" onclick="hideTopMpesaBanner(); openRegisterModal();" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white font-extrabold text-[11px] transition">
+
+Fungua / Washa Account Sasa →
+
+</button>
+
+</div>
+
+<div id="top-mpesa-bonus-actions" class="pt-1.5 flex items-center gap-2 hidden">
+
+<button type="button" onclick="hideTopMpesaBanner(); goToWithdrawFromChat(20000);" class="px-3 py-1 rounded-lg bg-accentGold text-darkBg font-extrabold text-[11px] hover:bg-opacity-90 transition">
+
+Withdraw
+
+</button>
+
+<button type="button" onclick="hideTopMpesaBanner()" class="px-3 py-1 rounded-lg bg-[#353840] hover:bg-[#41454E] border border-[#565A64] text-gray-200 font-bold text-[11px] transition">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<button id="top-mpesa-side-badge" type="button" onclick="hideTopMpesaBanner()" class="hidden shrink-0 self-center px-2.5 py-1 rounded-lg bg-red-600/90 hover:bg-red-500 text-white font-extrabold text-[11px] items-center gap-1 shadow transition">
+
+<i class="fa-solid fa-comment-sms"></i>
+
+<span>M-Pesa</span>
+
+</button>
+
+</div>
+
+<button type="button" onclick="hideTopMpesaBanner()" class="text-gray-400 hover:text-white text-xs p-0.5">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- REGISTER / LOGIN LOADING OVERLAY -->
+
+<div id="register-loading-screen" class="fixed inset-0 z-[85] bg-darkBg/95 flex flex-col items-center justify-center p-6 text-center hidden">
+
+<div class="bg-cardBg border border-accentGold/40 rounded-2xl p-7 max-w-sm w-full space-y-4 shadow-2xl">
+
+<i class="fa-solid fa-spinner fa-spin text-3xl text-accentGold"></i>
+
+<h3 id="loading-overlay-title" class="text-base sm:text-lg font-extrabold text-white">Inaandaa akaunti yako...</h3>
+
+<p class="text-xs sm:text-sm text-gray-300">Tafadhali subiri sekunde chache...</p>
+
+</div>
+
+</div>
+
+
+
+<!-- INSTALL APP MODAL -->
+
+<div id="install-guide-modal" class="fixed inset-0 z-[80] bg-black/80 flex items-center justify-center p-4 hidden">
+
+<div class="bg-cardBg border-2 border-accentGold/60 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-borderCol pb-3">
+
+<h3 class="text-base sm:text-lg font-extrabold text-accentGold flex items-center gap-2">
+
+<i class="fa-solid fa-mobile-screen-button text-green-400"></i> Sakinisha Swahili Digital App
+
+</h3>
+
+<button type="button" onclick="closeInstallModal()" class="text-gray-300 hover:text-white">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+<div class="space-y-3 text-xs sm:text-sm text-gray-200 leading-relaxed">
+
+<p id="pwa-install-status-note" class="text-green-300 font-semibold"></p>
+
+<p>1. Gusa <b>Sakinisha Sasa</b> hapa chini (au alama ya nukta tatu <b>⋮</b> / <b>Share</b> kwenye kivinjari chako).</p>
+
+<p>2. Chagua <b>"Install App"</b> au <b>"Add to Home screen"</b> ili app itokee kwenye simu yako.</p>
+
+<p>3. Data zako, salio, na kazi ulizofanya zinahifadhiwa kwenye kifaa (`localStorage`) hata ukifunga na kufungua upya.</p>
+
+</div>
+
+<div class="flex gap-2.5 pt-1">
+
+<button id="pwa-trigger-install-btn" type="button" onclick="triggerNativePwaInstall()" class="flex-1 bg-gradient-to-r from-emerald-600 to-green-500 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm hover:brightness-105 transition shadow-md">
+
+<i class="fa-solid fa-download mr-1"></i> Sakinisha Sasa
+
+</button>
+
+<button type="button" onclick="closeInstallModal()" class="px-4 py-3 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm hover:bg-opacity-90 transition">
+
+Sawa
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- FOREIGNER INVITE POPUP -->
+
+<div id="foreigner-invite-popup" onclick="acceptForeignerInvite()" class="fixed bottom-4 right-4 z-[70] max-w-xs w-[calc(100%-2rem)] bg-cardBg border-2 border-accentGold rounded-2xl p-4 shadow-2xl cursor-pointer transition-all duration-300 opacity-0 translate-y-3 pointer-events-none">
+
+<div class="flex items-center gap-3">
+
+<img id="invite-popup-photo" src="" alt="Partner" class="w-11 h-11 rounded-full object-cover border border-accentGold shrink-0">
+
+<div class="min-w-0 flex-1">
+
+<div class="flex items-center justify-between gap-2">
+
+<span id="invite-popup-name" class="text-xs sm:text-sm font-extrabold text-accentGold truncate"></span>
+
+<span class="text-[11px] font-bold text-green-400">Online</span>
+
+</div>
+
+<p id="invite-popup-msg" class="text-xs sm:text-sm text-white truncate mt-0.5"></p>
+
+<span class="text-[11px] text-amber-300 font-semibold">Gusa kuanza chat →</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- LIVE WITHDRAWAL TOAST -->
+
+<div id="live-withdrawal-toast" class="fixed bottom-4 left-4 z-[65] bg-[#19120B] border border-green-500/50 rounded-xl px-4 py-3 shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none">
+
+<div class="flex items-center gap-2.5 text-xs sm:text-sm">
+
+<span class="w-2.5 h-2.5 rounded-full bg-green-400 online-dot-pulse shrink-0"></span>
+
+<span id="live-withdrawal-text" class="text-white font-semibold"></span>
+
+<span id="live-withdrawal-time" class="text-gray-400 text-[11px] font-mono"></span>
+
+</div>
+
+</div>
+
+
+
+<!-- ======================================================================= -->
+
+<!-- FULL-SCREEN AUTH PAGE (FUNGUA AKAUNTI KWANZA & LOGIN BAADA YA KUJISAJILI) -->
+
+<!-- ======================================================================= -->
+
+<div id="auth-container" class="fixed inset-0 z-[75] bg-darkBg overflow-y-auto hidden">
+
+<div class="min-h-screen flex flex-col justify-between p-4 sm:p-6 max-w-xl mx-auto space-y-5">
+
+<div class="flex items-center justify-between border-b border-borderCol pb-4">
+
+<div class="flex items-center gap-3">
+
+<div class="w-10 h-10 rounded-xl bg-accentGold/15 border border-accentGold/40 flex items-center justify-center text-accentGold">
+
+<i class="fa-solid fa-coins"></i>
+
+</div>
+
+<div>
+
+<div class="font-extrabold text-sm sm:text-base text-accentGold">SWAHILI DIGITAL</div>
+
+<div id="auth-header-subtitle" class="text-xs text-gray-300">Fungua Akaunti (Jisajili)</div>
+
+</div>
+
+</div>
+
+<button type="button" onclick="closeAuthModal()" class="px-3.5 py-2 rounded-xl bg-cardBg hover:bg-cardHover border border-borderCol text-xs sm:text-sm font-bold text-gray-200 flex items-center gap-1.5 transition">
+
+<i class="fa-solid fa-arrow-left text-accentGold"></i> Rudi Dashboard
+
+</button>
+
+</div>
+
+
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 sm:p-7 space-y-6 shadow-2xl my-4">
+
+<form id="register-form" onsubmit="handleRegister(event)" class="space-y-5">
+
+<div class="border-b border-borderCol pb-3 space-y-1">
+
+<h2 class="text-lg sm:text-xl font-extrabold text-accentGold">Fungua Akaunti (Jisajili)</h2>
+
+<p class="text-xs sm:text-sm text-gray-300">Jaza taarifa zako sahihi za kufungua akaunti mpya.</p>
+
+</div>
+
+
+
+<div class="bg-gradient-to-r from-[#281B0F] to-[#18120B] border border-accentGold/40 rounded-xl p-4 text-xs sm:text-sm text-gray-200 space-y-1.5 leading-relaxed">
+
+<div class="font-extrabold text-accentGold text-sm">Fomu Kamili ya Kufungua Akaunti</div>
+
+<p>Jaza taarifa zako sahihi hapa chini. Baada ya kujisajili utaelekezwa kwenye hatua ya uthibitisho wa malipo ya <b class="text-accentGold">15,000 TZS</b> (mara moja tu) ili kuwasha akaunti yako moja kwa moja.</p>
+
+</div>
+
+
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Majina Kamili (Full Name)</label>
+
+<input id="reg-fullname" type="text" required placeholder="Mfano: Robert Safari" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+
+</div>
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Username</label>
+
+<input id="reg-user" type="text" required oninput="validateUsernameInput()" placeholder="Mfano: Swahili Digital TZ" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+
+<p id="reg-username-error" class="text-xs text-red-400 mt-1 hidden"></p>
+
+</div>
+
+
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Barua Pepe (Email Address)</label>
+
+<input id="reg-email" type="email" required placeholder="mfano@gmail.com" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+
+</div>
+
+</div>
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Nchi (Country)</label>
+
+<select id="reg-country" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+
+<option value="Tanzania (+255)">Tanzania (+255)</option>
+
+<option value="Kenya (+254)">Kenya (+254)</option>
+
+<option value="Uganda (+256)">Uganda (+256)</option>
+
+<option value="Rwanda (+250)">Rwanda (+250)</option>
+
+<option value="Burundi (+257)">Burundi (+257)</option>
+
+</select>
+
+</div>
+
+
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Namba ya Simu ya Malipo</label>
+
+<input id="reg-phone" type="tel" required placeholder="07xxxxxxxx" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+
+</div>
+
+</div>
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Create Password</label>
+
+<div class="relative">
+
+<input id="reg-pass" type="password" required autocomplete="new-password" placeholder="Enter password" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-accentGold">
+
+<button type="button" onclick="togglePasswordVisibility('reg-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accentGold text-sm">
+
+<i class="fa-solid fa-eye"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Confirm Password</label>
+
+<div class="relative">
+
+<input id="reg-pass-confirm" type="password" required autocomplete="new-password" placeholder="Repeat password" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-accentGold">
+
+<button type="button" onclick="togglePasswordVisibility('reg-pass-confirm', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accentGold text-sm">
+
+<i class="fa-solid fa-eye"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<label class="flex items-start gap-3 text-xs sm:text-sm text-gray-200 cursor-pointer pt-1 bg-[#18120B] p-4 rounded-xl border border-borderCol leading-relaxed">
+
+<input id="reg-privacy-check" type="checkbox" onchange="toggleRegisterButton()" class="mt-1 rounded border-borderCol bg-[#18120B] text-accentGold focus:ring-0">
+
+<span>Agree <b>Privacy Policy</b>, vigezo na masharti ya matumizi ya Swahili Digital pamoja na ada ya uthibitisho wa akaunti (<b>15,000 TZS</b>).</span>
+
+</label>
+
+
+
+<button id="reg-submit-btn" type="submit" disabled class="w-full bg-accentGold text-darkBg font-extrabold py-3.5 rounded-xl text-sm transition opacity-50 cursor-not-allowed shadow-lg">
+
+Kamilisha Usajili Wako
+
+</button>
+
+
+
+<p class="text-center text-xs sm:text-sm text-gray-300 pt-2 border-t border-borderCol">
+
+Tayari ulishajisajili?
+
+<button type="button" onclick="switchAuthTab('login')" class="text-accentGold font-extrabold hover:underline ml-1">
+
+Login Hapa
+
+</button>
+
+</p>
+
+</form>
+
+
+
+<form id="login-form" onsubmit="handleLogin(event)" class="space-y-5 hidden">
+
+<div class="border-b border-borderCol pb-3 space-y-1">
+
+<h2 class="text-lg sm:text-xl font-extrabold text-accentGold">Login (Ingia)</h2>
+
+<p class="text-xs sm:text-sm text-gray-300">Ingia kwa taarifa ulizojisajili nazo ili kurejesha kumbukumbu za akaunti yako.</p>
+
+</div>
+
+
+
+<div class="bg-gradient-to-r from-[#281B0F] to-[#18120B] border border-accentGold/40 rounded-xl p-4 space-y-1">
+
+<div class="text-sm font-extrabold text-accentGold uppercase tracking-wide flex items-center gap-2">
+
+<i class="fa-solid fa-shield-halved"></i> Member Access Portal
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+
+Karibu tena! Weka taarifa zako za kuingia hapa chini kufungua dashibodi yako, kurejesha salio na kumbukumbu zako, na kuendelea na kazi za siku.
+
+</p>
+
+</div>
+
+
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Username au Barua Pepe (Email)</label>
+
+<input id="login-user" type="text" required autocomplete="username" placeholder="Mfano: Swahili Digital TZ" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+
+</div>
+
+
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Password</label>
+
+<div class="relative">
+
+<input id="login-pass" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-accentGold">
+
+<button type="button" onclick="togglePasswordVisibility('login-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accentGold text-sm">
+
+<i class="fa-solid fa-eye"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div class="flex items-center justify-between text-xs sm:text-sm text-gray-300 pt-1">
+
+<label class="flex items-center gap-2 cursor-pointer">
+
+<input type="checkbox" checked class="rounded border-borderCol bg-[#18120B] text-accentGold focus:ring-0">
+
+<span>Remember me</span>
+
+</label>
+
+<button type="button" onclick="alert('Wasiliana na msaada wa Swahili Digital kupitia WhatsApp: 0799223490 au SMS: 0756501819 kurejesha password yako.')" class="text-accentGold hover:underline font-semibold">
+
+Forgot password?
+
+</button>
+
+</div>
+
+
+
+<button type="submit" class="w-full bg-accentGold hover:bg-opacity-90 text-darkBg font-extrabold py-3.5 rounded-xl text-sm transition shadow-lg">
+
+Ingia Kwenye Account Sasa →
+
+</button>
+
+
+
+<p class="text-center text-xs sm:text-sm text-gray-300 pt-2 border-t border-borderCol">
+
+Huna akaunti bado?
+
+<button type="button" onclick="switchAuthTab('register')" class="text-accentGold font-extrabold hover:underline ml-1">
+
+Fungua Akaunti Hapa
+
+</button>
+
+</p>
+
+</form>
+
+</div>
+
+
+
+<div class="support-marquee-wrap overflow-hidden bg-cardBg border border-borderCol rounded-xl py-2.5 px-3 text-xs text-gray-200">
+
+<div class="support-marquee-track font-semibold">
+
+Msaada wa Haraka: WhatsApp <b class="text-green-400">0799223490</b> • SMS <b class="text-green-400">0756501819</b> &nbsp;•&nbsp; <b class="text-accentGold">SWAHILI DIGITAL TZ</b> &nbsp;•&nbsp; Jina la Malipo: <b class="text-accentGold uppercase">DIGITAL TECH</b> &nbsp;•&nbsp; Lipa Namba VODA: <b class="text-white">358796388</b>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ======================================================================= -->
+
+<!-- FULL PAYMENT VERIFICATION PAGE AFTER REGISTER (LIPA NAMBA & BANKS) -->
+
+<!-- ======================================================================= -->
+
+<div id="payment-page" class="fixed inset-0 z-[78] bg-darkBg overflow-y-auto hidden">
+
+<div class="min-h-screen flex flex-col justify-between p-4 sm:p-6 max-w-2xl mx-auto space-y-5">
+
+<div class="flex items-center justify-between border-b border-borderCol pb-4">
+
+<span class="font-extrabold text-sm sm:text-base text-accentGold flex items-center gap-2">
+
+<i class="fa-solid fa-credit-card text-green-400"></i> Hatua ya Mwisho • Account Verification Payment
+
+</span>
+
+<button type="button" onclick="closePaymentPageToDashboard()" class="px-3.5 py-2 rounded-xl bg-cardBg hover:bg-cardHover border border-borderCol text-xs sm:text-sm font-bold text-gray-200">
+
+Rudi Dashboard
+
+</button>
+
+</div>
+
+
+
+<div id="account-celebration-banner" class="bg-cardBg border-2 border-accentGold/60 rounded-2xl p-6 sm:p-7 space-y-6 shadow-2xl my-2">
+
+<div class="text-center space-y-2.5">
+
+<span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-green-500/25 via-amber-400/25 to-green-500/25 text-green-300 border border-green-400/50 shadow animate-bounce">
+
+<span>🎉</span>
+
+<span>Congratulations • Account Ready</span>
+
+<span>👏</span>
+
+</span>
+
+<h3 id="celebration-congrats-title" class="text-lg sm:text-xl font-extrabold text-accentGold"></h3>
+
+<p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+
+Fuata mwongozo wa <b>Kulipia</b> hapa chini ili kukamilisha uthibitisho wa akaunti yako.
+
+</p>
+
+</div>
+
+
+
+<div class="bg-red-950/60 border border-red-500/70 rounded-xl p-3.5 flex items-start gap-3 text-xs sm:text-sm text-red-100">
+
+<i class="fa-solid fa-triangle-exclamation text-red-400 text-base mt-0.5 shrink-0"></i>
+
+<div class="space-y-1 leading-snug">
+
+<div class="font-extrabold text-red-300 uppercase text-xs">Tahadhari Muhimu ya Kuverify Akaunti</div>
+
+<p>Ili kuverify akaunti yako na kupata kipato moja kwa moja, lipia ada ya <b class="text-white">15,000 TZS</b> kwa kutumia mwongozo kamili wa Lipa Namba hapa chini kwenda <b class="text-white">358796388</b> (<b class="text-white uppercase">DIGITAL TECH</b>).</p>
+
+<p class="font-bold text-red-200">Nje ya mwongozo huu malipo hayatakubaliwa.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="bg-gradient-to-r from-[#2B1D0E] via-[#1C140C] to-[#2B1D0E] border-2 border-accentGold rounded-2xl p-5 text-center space-y-2 shadow-lg">
+
+<div class="text-xs font-bold uppercase tracking-wider text-gray-300">Lipa Namba VODA (Mitandao Yote & Benki)</div>
+
+<div class="text-2xl sm:text-3xl font-black tracking-widest text-white select-all">358796388</div>
+
+<div class="text-sm sm:text-base font-extrabold text-accentGold uppercase tracking-wider">
+
+JINA LA MALIPO: <span class="underline">DIGITAL TECH</span>
+
+</div>
+
+<div class="text-xs text-green-300 font-semibold">Kiasi cha Kulipia: 15,000 TZS • WhatsApp: 0799223490 • SMS: 0756501819</div>
+
+</div>
+
+
+
+<div class="space-y-3">
+
+<div class="text-xs sm:text-sm font-extrabold text-accentGold uppercase tracking-wide">
+
+Mwongozo Kamili wa Malipo (Chagua Mtandao au Benki Yako):
+
+</div>
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+
+<div class="bg-[#18120B] border border-red-500/40 rounded-xl p-4 space-y-1.5">
+
+<div class="font-extrabold text-red-400 flex items-center justify-between">
+
+<span>1. VODACOM M-PESA</span>
+
+<span class="text-[11px] text-gray-400">*150*00#</span>
+
+</div>
+
+<ol class="list-decimal list-inside text-gray-200 space-y-1 text-xs leading-relaxed">
+
+<li>Piga <b>*150*00#</b></li>
+
+<li>Chagua <b>4</b> (Lipa kwa M-Pesa)</li>
+
+<li>Chagua <b>1</b> (Lipa kwa Simu / Lipa Namba)</li>
+
+<li>Weka Lipa Namba: <b class="text-white">358796388</b></li>
+
+<li>Weka Kiasi: <b class="text-accentGold">15000</b></li>
+
+<li>Hakikisha jina linasoma <b class="text-accentGold uppercase">DIGITAL TECH</b> kisha weka PIN</li>
+
+</ol>
+
+</div>
+
+
+
+<div class="bg-[#18120B] border border-sky-500/40 rounded-xl p-4 space-y-1.5">
+
+<div class="font-extrabold text-sky-400 flex items-center justify-between">
+
+<span>2. MIXX BY YAS (TIGO)</span>
+
+<span class="text-[11px] text-gray-400">*150*01#</span>
+
+</div>
+
+<ol class="list-decimal list-inside text-gray-200 space-y-1 text-xs leading-relaxed">
+
+<li>Piga <b>*150*01#</b></li>
+
+<li>Chagua <b>5</b> (Lipa kwa Simu)</li>
+
+<li>Chagua <b>1</b> (Kwenda Mitandao Mingine / Lipa Namba)</li>
+
+<li>Weka Lipa Namba: <b class="text-white">358796388</b></li>
+
+<li>Weka Kiasi: <b class="text-accentGold">15000</b></li>
+
+<li>Hakikisha jina ni <b class="text-accentGold uppercase">DIGITAL TECH</b> kisha thibitisha</li>
+
+</ol>
+
+</div>
+
+
+
+<div class="bg-[#18120B] border border-rose-500/40 rounded-xl p-4 space-y-1.5">
+
+<div class="font-extrabold text-rose-400 flex items-center justify-between">
+
+<span>3. AIRTEL MONEY</span>
+
+<span class="text-[11px] text-gray-400">*150*60#</span>
+
+</div>
+
+<ol class="list-decimal list-inside text-gray-200 space-y-1 text-xs leading-relaxed">
+
+<li>Piga <b>*150*60#</b></li>
+
+<li>Chagua <b>5</b> (Lipa Bili / Lipa kwa Simu)</li>
+
+<li>Chagua <b>1</b> (Lipa Namba ya Biashara)</li>
+
+<li>Weka Lipa Namba: <b class="text-white">358796388</b></li>
+
+<li>Weka Kiasi: <b class="text-accentGold">15000</b></li>
+
+<li>Hakikisha jina ni <b class="text-accentGold uppercase">DIGITAL TECH</b> kisha weka PIN</li>
+
+</ol>
+
+</div>
+
+
+
+<div class="bg-[#18120B] border border-orange-500/40 rounded-xl p-4 space-y-1.5">
+
+<div class="font-extrabold text-orange-400 flex items-center justify-between">
+
+<span>4. HALOPESA</span>
+
+<span class="text-[11px] text-gray-400">*150*88#</span>
+
+</div>
+
+<ol class="list-decimal list-inside text-gray-200 space-y-1 text-xs leading-relaxed">
+
+<li>Piga <b>*150*88#</b></li>
+
+<li>Chagua <b>5</b> (Lipa Bidhaa / Lipa Namba)</li>
+
+<li>Weka Lipa Namba: <b class="text-white">358796388</b></li>
+
+<li>Weka Kiasi: <b class="text-accentGold">15000</b></li>
+
+<li>Hakikisha jina ni <b class="text-accentGold uppercase">DIGITAL TECH</b> kisha thibitisha</li>
+
+</ol>
+
+</div>
+
+
+
+<div class="bg-[#18120B] border border-emerald-500/40 rounded-xl p-4 space-y-1.5">
+
+<div class="font-extrabold text-emerald-400 flex items-center justify-between">
+
+<span>5. CRDB BANK (SimBanking)</span>
+
+<span class="text-[11px] text-gray-400">*150*03#</span>
+
+</div>
+
+<ol class="list-decimal list-inside text-gray-200 space-y-1 text-xs leading-relaxed">
+
+<li>Ingia <b>SimBanking App</b> au piga <b>*150*03#</b></li>
+
+<li>Chagua <b>Lipa Hapa / Lipa Namba (Merchant)</b></li>
+
+<li>Weka Lipa Namba: <b class="text-white">358796388</b></li>
+
+<li>Weka Kiasi: <b class="text-accentGold">15000</b></li>
+
+<li>Hakikisha jina linasoma <b class="text-accentGold uppercase">DIGITAL TECH</b></li>
+
+</ol>
+
+</div>
+
+
+
+<div class="bg-[#18120B] border border-blue-500/40 rounded-xl p-4 space-y-1.5">
+
+<div class="font-extrabold text-blue-400 flex items-center justify-between">
+
+<span>6. NMB BANK (NMB Mkononi)</span>
+
+<span class="text-[11px] text-gray-400">*150*66#</span>
+
+</div>
+
+<ol class="list-decimal list-inside text-gray-200 space-y-1 text-xs leading-relaxed">
+
+<li>Ingia <b>NMB Mkononi</b> au piga <b>*150*66#</b></li>
+
+<li>Chagua <b>Malipo / Lipa Namba (Lipa Kwa Simu)</b></li>
+
+<li>Weka Lipa Namba: <b class="text-white">358796388</b></li>
+
+<li>Weka Kiasi: <b class="text-accentGold">15000</b></li>
+
+<li>Hakikisha jina ni <b class="text-accentGold uppercase">DIGITAL TECH</b> kisha thibitisha</li>
+
+</ol>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="space-y-1.5 pt-1">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-200">Namba Iliyofanya Malipo (Anza na 255)</label>
+
+<p class="text-xs text-amber-200/95 leading-snug bg-[#18120B] border border-borderCol rounded-lg px-3.5 py-2.5">
+
+<b>Maelekezo ya Kuverify Namba:</b> Ili kuverify akaunti yako na kuweza kuanza, hakikisha namba unayoweka hapa umeshafanya malipo ndio uweke namba — bila kufanya malipo huwezi kuingia kwenye akaunti yako.
+
+</p>
+
+<input id="payment-verify-phone" type="text" placeholder="2557xxxxxxxx" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+
+<p id="payment-phone-error" class="text-xs text-red-400 mt-1 hidden"></p>
+
+</div>
+
+
+
+<div id="payment-status-box" class="bg-[#18120B] border border-amber-500/40 rounded-xl p-3.5 space-y-2 hidden">
+
+<p id="payment-status-text" class="text-xs sm:text-sm text-white"></p>
+
+<button type="button" onclick="checkPaymentStatus()" class="text-xs font-bold text-accentGold underline">
+
+Kagua Hali ya Malipo Tena
+
+</button>
+
+</div>
+
+
+
+<div class="flex gap-3 pt-1">
+
+<button type="button" onclick="submitPaymentVerification()" class="flex-1 bg-accentGold hover:bg-opacity-90 text-darkBg font-extrabold py-3.5 rounded-xl text-xs sm:text-sm transition shadow">
+
+Thibitisha Malipo (15,000 TZS)
+
+</button>
+
+<button type="button" onclick="openLoginModal()" class="px-5 py-3.5 rounded-xl bg-[#18120B] hover:bg-cardHover border border-borderCol text-xs sm:text-sm font-bold text-white transition">
+
+Login
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div class="text-center text-xs text-gray-400 pb-3">
+
+Baada ya malipo kuthibitishwa kwa <b class="text-accentGold uppercase">DIGITAL TECH</b>, gusa <b>Login</b> kuingia kwenye akaunti yako.
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- MAIN APPLICATION WRAPPER -->
+
+<div id="main-app" class="invisible opacity-0 transition-opacity duration-500 flex flex-col min-h-screen">
+
+
+
+<!-- TOP HEADER -->
+
+<header class="sticky top-0 z-20 bg-[#18100A]/95 backdrop-blur border-b border-borderCol px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+
+<div class="flex items-center gap-3">
+
+<button type="button" onclick="toggleSidebar()" class="md:hidden w-10 h-10 rounded-xl bg-cardBg border border-borderCol flex items-center justify-center text-accentGold hover:bg-cardHover transition">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+<div>
+
+<div class="flex items-center gap-2">
+
+<span class="font-extrabold text-base sm:text-lg tracking-wide text-accentGold">SWAHILI DIGITAL</span>
+
+<span id="header-active-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-green-500/20 text-green-300 border border-green-400/50">
+
+<i class="fa-solid fa-circle-check"></i> ACTIVE
+
+</span>
+
+</div>
+
+<div id="live-datetime-display" class="text-xs text-gray-300 font-mono"></div>
+
+</div>
+
+</div>
+
+
+
+<div class="flex items-center gap-2">
+
+<button id="bg-voice-toggle-btn" type="button" onclick="handleVoiceControlClick()" title="Play / Pause" aria-label="Play / Pause" class="w-10 h-10 rounded-xl bg-cardBg hover:bg-cardHover border border-accentGold/50 text-accentGold flex items-center justify-center transition shadow">
+
+<i id="bg-voice-icon" class="fa-solid fa-play text-sm"></i>
+
+</button>
+
+
+
+<button id="header-install-app-btn" type="button" onclick="openInstallModal()" class="install-beacon-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-500 hover:brightness-105 text-white border border-green-300/50 text-xs sm:text-sm font-extrabold transition shadow-md">
+
+<i class="fa-solid fa-download"></i> Install App
+
+</button>
+
+
+
+<button id="account-notif-btn" type="button" onclick="toggleAccountNotificationsPanel()" class="flex relative w-10 h-10 rounded-xl bg-cardBg hover:bg-cardHover border border-accentGold/40 items-center justify-center text-accentGold transition" title="Notifications">
+
+<i class="fa-solid fa-bell"></i>
+
+<span id="account-notif-badge" class="flex absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold items-center justify-center">1</span>
+
+</button>
+
+</div>
+
+</header>
+
+
+
+<!-- ACCOUNT NOTIFICATIONS DROPDOWN PANEL -->
+
+<div id="account-notifications-panel" class="hidden fixed right-4 top-16 z-40 max-w-md w-[calc(100%-2rem)] bg-cardBg border-2 border-accentGold/60 rounded-2xl p-5 shadow-2xl space-y-3">
+
+<div class="flex items-center justify-between border-b border-borderCol pb-2.5">
+
+<div class="flex items-center gap-2">
+
+<span class="text-sm sm:text-base font-extrabold text-accentGold">Notifications</span>
+
+<span id="notif-verified-pill" class="hidden items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-green-500/20 text-green-300 border border-green-400/40">
+
+Verified
+
+</span>
+
+</div>
+
+<button type="button" onclick="closeAccountNotificationsPanel()" class="text-gray-300 hover:text-white">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+<div id="account-notifications-list" class="max-h-80 overflow-y-auto space-y-2.5 pr-1"></div>
+
+</div>
+
+
+
+<!-- BODY LAYOUT: SIDEBAR + MAIN CONTENT -->
+
+<div class="flex flex-1">
+
+
+
+<!-- SIDEBAR NAVIGATION -->
+
+<aside id="sidebar" class="hidden md:flex md:flex-col w-64 shrink-0 bg-[#18100A] border-r border-borderCol p-4 space-y-4 fixed md:sticky top-[65px] h-[calc(100vh-65px)] overflow-y-auto z-30">
+
+<div class="flex items-center justify-between border-b border-borderCol pb-3">
+
+<div>
+
+<div id="sidebar-brand-title" class="text-sm font-extrabold text-accentGold tracking-wide">𝐃𝐈𝐆𝐈𝐓𝐀𝐋 𝐂𝐇𝐀𝐓</div>
+
+<div id="sidebar-brand-sub" class="text-xs font-bold text-white">MENU</div>
+
+</div>
+
+<button type="button" onclick="toggleSidebar()" class="md:hidden text-gray-300 hover:text-white">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+
+
+<div id="sidebar-status-box" class="bg-cardBg border border-amber-600/40 rounded-xl p-3 flex items-center justify-between">
+
+<span id="sidebar-status-label" class="text-xs sm:text-sm font-bold text-white">All Tasks</span>
+
+<span id="sidebar-status-badge" class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-600/40 text-green-300 border border-green-500/20">ACTIVE</span>
+
+</div>
+
+
+
+<nav class="space-y-1 text-xs sm:text-sm font-semibold">
+
+<button type="button" onclick="switchTab('dashboard')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-solid fa-gauge-high text-accentGold w-4"></i> Dashboard & Marketplace
+
+</button>
+
+<button type="button" onclick="switchTab('chat')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-solid fa-comments text-green-400 w-4"></i> Foreigners Chat
+
+</button>
+
+<button type="button" onclick="switchTab('youtube')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-brands fa-youtube text-red-500 w-4"></i> YouTube Tasks
+
+</button>
+
+<button type="button" onclick="switchTab('tiktok')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-brands fa-tiktok text-pink-400 w-4"></i> TikTok Tasks
+
+</button>
+
+<button type="button" onclick="switchTab('whatsapp')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-brands fa-whatsapp text-green-400 w-4"></i> WhatsApp Status
+
+</button>
+
+<button type="button" onclick="switchTab('ads')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-solid fa-rectangle-ad text-amber-400 w-4"></i> Sponsored Ads
+
+</button>
+
+<button type="button" onclick="switchTab('trivia')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-solid fa-brain text-purple-400 w-4"></i> Trivia Quiz
+
+</button>
+
+<button type="button" onclick="switchTab('translate')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-solid fa-language text-sky-400 w-4"></i> Language Translate
+
+</button>
+
+<button type="button" onclick="switchTab('spin')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-cardHover text-white transition text-left">
+
+<i class="fa-solid fa-dharmachakra text-accentGold w-4"></i> Spin Wheel
+
+</button>
+
+<button type="button" onclick="switchTab('withdraw')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-accentGold/15 hover:bg-accentGold/25 border border-accentGold/40 text-accentGold font-extrabold transition text-left">
+
+<i class="fa-solid fa-money-bill-transfer w-4"></i> Withdraw Funds
+
+</button>
+
+</nav>
+
+
+
+<!-- INITIAL GUEST SIDEBAR: ONLY "FUNGUA AKAUNTI" -->
+
+<div id="sidebar-footer-auth" class="pt-3 border-t border-borderCol space-y-2.5">
+
+<button type="button" onclick="openRegisterModal()" class="w-full py-2.5 px-3 rounded-xl bg-accentGold hover:bg-opacity-90 text-darkBg text-xs sm:text-sm font-extrabold transition">
+
+Fungua Akaunti
+
+</button>
+
+</div>
+
+
+
+<div id="sidebar-logout-box" class="hidden pt-3 border-t border-borderCol space-y-2">
+
+<button type="button" onclick="openLoginModal()" class="w-full py-2 px-3 rounded-xl bg-cardBg hover:bg-cardHover border border-borderCol text-xs sm:text-sm font-bold text-white transition">
+
+Login
+
+</button>
+
+<button type="button" onclick="logoutToAccountStart()" class="w-full py-2.5 px-3 rounded-xl bg-red-950/80 hover:bg-red-900 border border-red-500/50 text-xs sm:text-sm font-extrabold text-red-200 transition">
+
+<i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+
+</button>
+
+</div>
+
+</aside>
+
+
+
+<!-- MAIN CONTENT AREA -->
+
+<main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-7">
+
+
+
+<!-- =================================================================== -->
+
+<!-- TAB 1: DASHBOARD & DAILY ROTATING MARKETPLACE -->
+
+<!-- =================================================================== -->
+
+<section id="tab-content-dashboard" class="space-y-7">
+
+
+
+<!-- WELCOME CARD -->
+
+<div id="welcome-card-container" class="bg-cardBg border border-green-600/40 rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
+
+<div class="flex flex-wrap items-center justify-between gap-3">
+
+<div>
+
+<div class="flex items-center gap-2 flex-wrap">
+
+<h2 id="user-welcome-name" class="text-xl sm:text-2xl font-extrabold welcome-glow-text">Welcome Swahili Digital</h2>
+
+<i id="user-verified-check" class="fa-solid fa-circle-check text-green-400 hidden"></i>
+
+<span id="dashboard-active-status-pill" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-green-500/20 text-green-300 border border-green-400/50">
+
+ACTIVE
+
+</span>
+
+</div>
+
+<p id="user-sub-welcome-display" class="text-xs sm:text-sm text-accentGold font-semibold mt-1">Pata kipato online 💰</p>
+
+</div>
+
+
+
+<div class="flex items-center gap-2 flex-wrap">
+
+<button id="dashboard-logout-btn" type="button" onclick="logoutToAccountStart()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-950/80 hover:bg-red-900 border border-red-500/50 text-red-200 font-bold text-xs sm:text-sm transition">
+
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div id="welcome-notification-box" class="bg-[#18120B] border border-borderCol rounded-xl p-4 text-xs sm:text-sm text-gray-200 leading-relaxed flex items-start justify-between gap-3">
+
+<div class="space-y-2">
+
+<p id="welcome-notice-main-text">
+
+Unahitajika kuwa na account yako? ni rahisi sana — gusa <b>FUNGUA ACCOUNT</b> itakupeleka kuweka taarifa zako baada ya kujisajili. Ada ya kulipia ku-verify account yako ni <span class="text-xs sm:text-sm text-yellow-400 font-bold">15,000 TZS 💰</span> inayolipwa mara moja tu, na baada ya malipo utapata access ya kuingia moja kwa moja kwenye account yako. HAPPY MONEY DAY 🎉.
+
+</p>
+
+<p id="welcome-notice-warning-text" class="text-xs text-amber-300 font-semibold">
+
+Kumbuka: Baada ya kujisajili na ku-verify akaunti yako, utapata uwezo kamili wa kusubmit bidhaa, kuchati na wageni, na kutoa salio lako.
+
+</p>
+
+</div>
+
+<button type="button" onclick="dismissWelcomeNotification()" class="text-gray-400 hover:text-white shrink-0">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+
+
+<div id="fun-account-cta-wrapper" class="pt-1">
+
+<button id="fun-account-auto-btn" type="button" onclick="openRegisterModal()" class="cta-beacon-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-accentGold via-amber-400 to-accentGold text-darkBg font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 transition">
+
+<i class="fa-solid fa-user-plus text-base"></i>
+
+<span>FUNGUA ACCOUNT AUTOMATIC HAPA</span>
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- DYNAMIC DAILY BROADCAST SCHEDULE BANNER -->
+
+<div class="bg-gradient-to-r from-[#26190D] via-cardBg to-[#1F150C] border border-accentGold/40 rounded-2xl p-5 shadow-md space-y-2">
+
+<div class="flex flex-wrap items-center justify-between gap-2">
+
+<span id="current-day-label" class="px-3 py-1 rounded-lg bg-accentGold/15 text-accentGold text-xs sm:text-sm font-extrabold border border-accentGold/30">
+
+Leo: Jumatatu
+
+</span>
+
+<button type="button" onclick="toggleWeeklyTimetable()" class="text-xs sm:text-sm font-bold text-amber-300 hover:text-accentGold flex items-center gap-1.5 transition">
+
+<span id="timetable-toggle-label">Fungua Ratiba</span>
+
+<i id="timetable-arrow-icon" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+
+</button>
+
+</div>
+
+<p id="dynamic-schedule-text" class="text-xs sm:text-sm text-white font-medium leading-relaxed"></p>
+
+
+
+<div id="weekly-timetable-body" class="hidden mt-3 pt-3 border-t border-borderCol grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+
+<div class="bg-[#18120B] p-3 rounded-xl border border-borderCol"><b>Jumatatu:</b> YouTube Video</div>
+
+<div class="bg-[#18120B] p-3 rounded-xl border border-borderCol"><b>Jumanne:</b> TikTok Video</div>
+
+<div class="bg-[#18120B] p-3 rounded-xl border border-borderCol"><b>Jumatano:</b> Language Translate</div>
+
+<div class="bg-[#18120B] p-3 rounded-xl border border-borderCol"><b>Alhamisi:</b> Trivia Quiz</div>
+
+<div class="bg-[#18120B] p-3 rounded-xl border border-borderCol"><b>Ijumaa:</b> WhatsApp & Ads</div>
+
+<div class="bg-[#18120B] p-3 rounded-xl border border-borderCol"><b>Weekend (SAT & SUN):</b> Spin & Withdraw</div>
+
+</div>
+
+</div>
+
+
+
+<!-- BALANCE SUMMARY CARDS -->
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-5 space-y-2.5 shadow">
+
+<div class="flex items-center justify-between">
+
+<span class="text-xs sm:text-sm font-bold text-gray-300 uppercase">NET INCOME</span>
+
+<span id="badge-net-status" class="px-2 py-0.5 rounded text-[11px] font-bold bg-green-500/15 text-green-300 border border-green-500/30">Active</span>
+
+</div>
+
+<div class="text-xl sm:text-2xl font-extrabold text-accentGold">
+
+<span id="net-income-val">0.00</span> <span class="text-xs sm:text-sm">TZS</span>
+
+</div>
+
+<div id="net-income-usd" class="text-xs text-gray-300 font-mono">USD approx. $0.00</div>
+
+<div class="text-[11px] text-gray-400 pt-1 border-t border-borderCol/60">
+
+Jumla ya mapato yote uliyoingiza
+
+</div>
+
+</div>
+
+
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-5 space-y-2.5 shadow">
+
+<div class="flex items-center justify-between">
+
+<span class="text-xs sm:text-sm font-bold text-gray-300 uppercase">MAIN BALANCE</span>
+
+<div class="flex items-center gap-1.5">
+
+<button type="button" onclick="switchTab('withdraw')" class="px-2.5 py-1 rounded-lg bg-accentGold hover:bg-opacity-90 text-darkBg font-extrabold text-xs transition flex items-center gap-1 shadow">
+
+<i class="fa-solid fa-money-bill-transfer"></i> Withdraw
+
+</button>
+
+<span id="badge-main-status" class="px-2 py-0.5 rounded text-[11px] font-bold bg-green-500/15 text-green-300 border border-green-500/30">Active</span>
+
+</div>
+
+</div>
+
+<div class="text-xl sm:text-2xl font-extrabold text-green-400">
+
+<span id="main-balance-val">0.00</span> <span class="text-xs sm:text-sm">TZS</span>
+
+</div>
+
+<div id="main-balance-usd" class="text-xs text-gray-300 font-mono">USD approx. $0.00</div>
+
+<div class="text-xs text-gray-300 pt-2 border-t border-borderCol/60 flex justify-between">
+
+<span>Withdrawn: <b id="card-withdrawn-val" class="text-white">0.00</b></span>
+
+<span>Available: <b id="card-remaining-val" class="text-accentGold">0.00</b></span>
+
+</div>
+
+</div>
+
+
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-5 space-y-2.5 shadow">
+
+<div class="flex items-center justify-between">
+
+<span id="card-third-title" class="text-xs sm:text-sm font-bold text-gray-300 uppercase">BONUS / EXPENSES</span>
+
+<span id="badge-third-status" class="px-2 py-0.5 rounded text-[11px] font-bold bg-green-500/15 text-green-300 border border-green-500/30">Active</span>
+
+</div>
+
+<div id="card-third-line1" class="text-sm sm:text-base font-extrabold text-accentGold">Bonus: 20,000.00 TZS</div>
+
+<div id="card-third-line2" class="text-xs sm:text-sm text-white">Activation Fee: 15,000 TZS</div>
+
+</div>
+
+</div>
+
+
+
+<!-- DAILY ROTATING MARKETPLACE SECTION -->
+
+<div class="bg-cardBg border border-accentGold/40 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderCol pb-4">
+
+<div class="space-y-1">
+
+<div class="flex items-center gap-2 flex-wrap">
+
+<h3 class="text-base sm:text-lg font-extrabold text-accentGold">
+
+<i class="fa-solid fa-store mr-1.5"></i> Marketing Place ya Kila Siku
+
+</h3>
+
+<span id="marketplace-cycle-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-accentGold/15 text-accentGold border border-accentGold/40">
+
+🔄 Mzunguko wa Siku
+
+</span>
+
+</div>
+
+<p id="marketplace-guide-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+
+Bidhaa hubadilika kila siku kwa mzunguko kadri siku zinavyobadilika. Posti au submit bidhaa ili kupokea malipo moja kwa moja kwenye salio lako.
+
+</p>
+
+</div>
+
+
+
+<button type="button" onclick="rotateMarketplaceCycle()" class="px-4 py-2.5 rounded-xl bg-[#18120B] hover:bg-cardHover border border-accentGold/50 text-xs sm:text-sm font-extrabold text-accentGold transition flex items-center gap-1.5">
+
+<i class="fa-solid fa-rotate"></i> Badilisha Mzunguko
+
+</button>
+
+</div>
+
+
+
+<div id="marketplace-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+</div>
+
+
+
+<!-- REFERRAL LINK & PAYOUT RATE METERS -->
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-5 space-y-3 shadow">
+
+<h4 class="text-sm sm:text-base font-extrabold text-accentGold">Kiungo Chako cha Mwaliko (Referral Link)</h4>
+
+<div class="flex gap-2">
+
+<input id="referral-link" type="text" readonly value="https://swahilidigitaltz.digital/?ref=SwahiliDigitalTZ" class="flex-1 bg-[#18120B] border border-borderCol rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-gray-200 focus:outline-none">
+
+<button id="copy-referral-link" type="button" onclick="copyReferralLink()" class="px-4 py-2.5 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm hover:bg-opacity-90 transition">
+
+Copy
+
+</button>
+
+<button id="share-referral-link" type="button" onclick="shareReferralLink()" class="hidden px-3.5 py-2.5 rounded-xl bg-[#18120B] hover:bg-cardHover border border-borderCol text-xs sm:text-sm font-bold text-white transition">
+
+<i class="fa-solid fa-share-nodes"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-5 space-y-3 shadow">
+
+<div class="flex items-center justify-between">
+
+<h4 class="text-sm sm:text-base font-extrabold text-accentGold">Kiwango cha Malipo ya Kazi (Live Payout Rate)</h4>
+
+<span class="text-xs text-green-400 font-mono">Online: <b id="foreigners-online-count">1,084</b></span>
+
+</div>
+
+<div class="space-y-2.5 text-xs sm:text-sm">
+
+<div>
+
+<div class="flex justify-between mb-1"><span>Foreigners Chat</span><b id="rate-pct-chat" class="text-green-400">95%</b></div>
+
+<div class="w-full h-2.5 bg-[#18120B] rounded-full overflow-hidden">
+
+<div id="rate-bar-chat" class="h-full bg-green-500 transition-all duration-500" style="width: 95%;"></div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="flex justify-between mb-1"><span>Marketplace Post & Submit</span><b id="rate-pct-post" class="text-accentGold">75%</b></div>
+
+<div class="w-full h-2.5 bg-[#18120B] rounded-full overflow-hidden">
+
+<div id="rate-bar-post" class="h-full bg-accentGold transition-all duration-500" style="width: 75%;"></div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="flex justify-between mb-1"><span>Daily Tasks</span><b id="rate-pct-tasks" class="text-amber-300">45%</b></div>
+
+<div class="w-full h-2.5 bg-[#18120B] rounded-full overflow-hidden">
+
+<div id="rate-bar-tasks" class="h-full bg-accentOrange transition-all duration-500" style="width: 45%;"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- DASHBOARD FEATURED FOREIGNERS GRID -->
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-5 sm:p-6 space-y-4 shadow">
+
+<div class="flex items-center justify-between">
+
+<div>
+
+<h3 class="text-base sm:text-lg font-extrabold text-accentGold">Wageni Wanaohitaji Kufundishwa Kiswahili</h3>
+
+<p id="chat-zone-subtitle" class="text-xs sm:text-sm text-gray-300">Hali na orodha ya wageni zinabadilika kiotomatiki — chagua mgeni aliye Online kuanza mazungumzo.</p>
+
+</div>
+
+<button type="button" onclick="switchTab('chat')" class="text-xs sm:text-sm font-extrabold text-accentGold hover:underline">
+
+Wote (20) →
+
+</button>
+
+</div>
+
+<div id="dashboard-foreigners-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+</div>
+
+
+
+<!-- MEMBER REVIEWS CAROUSEL -->
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-5 sm:p-6 shadow space-y-2.5">
+
+<div class="flex items-center justify-between">
+
+<span id="review-member-name" class="text-xs sm:text-sm font-extrabold text-accentGold">Baraka T. (Mwanza)</span>
+
+<span id="review-member-stars" class="text-xs sm:text-sm text-amber-400">★★★★★</span>
+
+</div>
+
+<p id="review-member-text" class="text-xs sm:text-sm text-gray-200 italic leading-relaxed">
+
+"Nikiwa nyumbani bila kazi nilikuwa na stress sana. Swahili Digital imekuwa mkombozi wangu. Kuchati na wazungu kwa Kiswahili ni rahisi mno na malipo ni ya uhakika kabisa."
+
+</p>
+
+</div>
+
+
+
+<!-- BOTTOM REGISTER CTA -->
+
+<div id="bottom-register-cta-box" class="bg-gradient-to-r from-[#2B1B0E] to-cardBg border border-accentGold/40 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+
+<div class="space-y-1">
+
+<h4 class="text-sm sm:text-base font-extrabold text-white">Uko tayari kuanza na Swahili Digital?</h4>
+
+<p class="text-xs sm:text-sm text-gray-300">Fungua akaunti yako sasa na uanze kazi.</p>
+
+</div>
+
+<button type="button" onclick="openRegisterModal()" class="px-4 py-3 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm hover:bg-opacity-90 transition">
+
+Fungua Account Yako Sasa →
+
+</button>
+
+</div>
+
+
+
+<footer class="pt-4 pb-6 border-t border-borderCol text-center text-xs sm:text-sm text-gray-400">
+
+© 2026 Swahili Digital. All Rights Reserved.
+
+</footer>
+
+</section>
+
+
+
+<!-- =================================================================== -->
+
+<!-- TAB 2: FOREIGNERS CHAT -->
+
+<!-- =================================================================== -->
+
+<section id="tab-content-chat" class="space-y-5 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-5 space-y-2 shadow">
+
+<h3 class="text-lg font-extrabold text-accentGold">Foreigners Chat Room</h3>
+
+<p class="text-xs sm:text-sm text-gray-300">Hali za wageni hubadilika kiotomatiki. Gusa Chat ili kuchagua dakika na kuanza mazungumzo.</p>
+
+</div>
+
+
+
+<!-- ACTIVE CHAT BOX (01:30 MOVING TIMER, NO PAYMENT AMOUNT SHOWN IN CHAT) -->
+
+<div id="active-chat-box" class="hidden bg-cardBg border-2 border-accentGold/60 rounded-2xl p-5 space-y-4 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-borderCol pb-3 gap-2">
+
+<div class="flex items-center gap-3 min-w-0">
+
+<div id="active-chat-avatar" class="w-10 h-10 rounded-full overflow-hidden border border-accentGold shrink-0"></div>
+
+<div class="min-w-0">
+
+<div id="chat-with-name" class="text-sm font-extrabold text-white truncate"></div>
+
+<div id="active-chat-status" class="text-xs font-bold text-green-400"></div>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-2.5 shrink-0">
+
+<div id="chat-timer-pill" class="timer-moving-pulse inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-950/90 border border-green-400/60 text-xs font-mono font-extrabold text-green-300">
+
+<i class="fa-solid fa-clock fa-spin text-[11px]"></i>
+
+<span id="chat-timer-display">01:30</span>
+
+</div>
+
+<button id="close-chat-btn" type="button" onclick="closeChat()" class="px-3 py-1.5 rounded-lg bg-red-950 hover:bg-red-900 border border-red-500/40 text-xs font-bold text-red-200 transition">
+
+<i class="fa-solid fa-xmark"></i> Close
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- LIVE MOVING TIMER PROGRESS BAR ONLY -->
+
+<div class="space-y-1">
+
+<div class="flex items-center justify-between text-[11px] font-mono text-gray-300">
+
+<span class="flex items-center gap-1.5 text-green-300 font-semibold">
+
+<span class="w-2 h-2 rounded-full bg-green-400 online-dot-pulse"></span>
+
+Muda unasogea...
+
+</span>
+
+<span id="chat-timer-pct-label">100%</span>
+
+</div>
+
+<div class="w-full h-2 bg-[#18120B] rounded-full overflow-hidden border border-borderCol/70">
+
+<div id="chat-timer-progress-bar" class="h-full bg-gradient-to-r from-green-400 to-accentGold transition-all duration-1000" style="width: 100%;"></div>
+
+</div>
+
+</div>
+
+
+
+<div id="chat-messages" class="h-64 overflow-y-auto space-y-2.5 p-3 bg-[#18120B] rounded-xl border border-borderCol text-xs sm:text-sm"></div>
+
+
+
+<div id="typing-indicator" class="hidden text-xs text-amber-300 italic">
+
+<span id="typing-name"></span> anaandika...
+
+</div>
+
+
+
+<div class="flex gap-2">
+
+<input id="chat-input" type="text" onkeypress="handleChatKeyPress(event)" placeholder="Andika ujumbe wako wa Kiswahili hapa..." class="flex-1 bg-[#18120B] border border-borderCol rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-accentGold">
+
+<button type="button" onclick="sendChatMessage()" class="px-4 py-2.5 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm hover:bg-opacity-90 transition">
+
+Tuma
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div id="chat-users-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+</section>
+
+
+
+<!-- =================================================================== -->
+
+<!-- TASK TABS: YOUTUBE, TIKTOK, WHATSAPP, ADS, TRIVIA, TRANSLATE, SPIN -->
+
+<!-- =================================================================== -->
+
+<section id="tab-content-youtube" class="space-y-4 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-3">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-base sm:text-lg font-extrabold text-red-400"><i class="fa-brands fa-youtube mr-1.5"></i> YouTube Tasks</h3>
+
+<span id="task-earnings-youtube" class="text-xs sm:text-sm font-mono font-bold text-accentGold">0.00 TZS</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-300">Tazama video ya siku na uthibitishe ukamilishaji ili kupata malipo.</p>
+
+<button type="button" onclick="completeTask('youtube', 12000)" class="px-4 py-2.5 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm">
+
+Kamilisha Video (+12,000 TZS)
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<section id="tab-content-tiktok" class="space-y-4 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-3">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-base sm:text-lg font-extrabold text-pink-400"><i class="fa-brands fa-tiktok mr-1.5"></i> TikTok Tasks</h3>
+
+<span id="task-earnings-tiktok" class="text-xs sm:text-sm font-mono font-bold text-accentGold">0.00 TZS</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-300">Tazama clip ya TikTok ya leo ili kupokea zawadi.</p>
+
+<button type="button" onclick="completeTask('tiktok', 10000)" class="px-4 py-2.5 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm">
+
+Kamilisha TikTok (+10,000 TZS)
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<section id="tab-content-whatsapp" class="space-y-4 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-3">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-base sm:text-lg font-extrabold text-green-400"><i class="fa-brands fa-whatsapp mr-1.5"></i> WhatsApp Status</h3>
+
+<span id="task-earnings-whatsapp" class="text-xs sm:text-sm font-mono font-bold text-accentGold">0.00 TZS</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-300">Weka tangazo la Swahili Digital kwenye WhatsApp Status yako.</p>
+
+<button type="button" onclick="completeTask('whatsapp', 15000)" class="px-4 py-2.5 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm">
+
+Thibitisha Status (+15,000 TZS)
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<section id="tab-content-ads" class="space-y-4 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-3">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-base sm:text-lg font-extrabold text-amber-300"><i class="fa-solid fa-rectangle-ad mr-1.5"></i> Sponsored Ads</h3>
+
+<span id="task-earnings-ads" class="text-xs sm:text-sm font-mono font-bold text-accentGold">0.00 TZS</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-300">Kagua tangazo la mdhamini wa siku.</p>
+
+<button type="button" onclick="completeTask('ads', 9500)" class="px-4 py-2.5 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm">
+
+Kamilisha Tangazo (+9,500 TZS)
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<section id="tab-content-trivia" class="space-y-4 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-3">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-base sm:text-lg font-extrabold text-purple-300"><i class="fa-solid fa-brain mr-1.5"></i> Trivia Quiz</h3>
+
+<span id="task-earnings-trivia" class="text-xs sm:text-sm font-mono font-bold text-accentGold">0.00 TZS</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-200 font-semibold">Swali: Neno "Shikamoo" hujibiwa vipi kwa heshima?</p>
+
+<div class="flex flex-wrap gap-2">
+
+<button type="button" onclick="answerTrivia(true)" class="px-4 py-2.5 rounded-xl bg-green-600 text-white font-bold text-xs sm:text-sm">Marahaba (+55,000 TZS)</button>
+
+<button type="button" onclick="answerTrivia(false)" class="px-4 py-2.5 rounded-xl bg-[#18120B] border border-borderCol text-gray-300 font-bold text-xs sm:text-sm">Kwaheri</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="tab-content-translate" class="space-y-4 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-3">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-base sm:text-lg font-extrabold text-sky-300"><i class="fa-solid fa-language mr-1.5"></i> Language Translate</h3>
+
+<span id="task-earnings-translate" class="text-xs sm:text-sm font-mono font-bold text-accentGold">0.00 TZS</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-300">Tafsiri sentensi ya Kiswahili kwenda Kiingereza ili kupata malipo.</p>
+
+<button type="button" onclick="completeTask('translate', 14000)" class="px-4 py-2.5 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm">
+
+Wasilisha Tafsiri (+14,000 TZS)
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<section id="tab-content-spin" class="space-y-4 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-3">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-base sm:text-lg font-extrabold text-accentGold"><i class="fa-solid fa-dharmachakra mr-1.5"></i> Spin Wheel</h3>
+
+<span id="task-earnings-spin" class="text-xs sm:text-sm font-mono font-bold text-accentGold">0.00 TZS</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-300">Zungusha gurudumu la bahati la siku.</p>
+
+<button type="button" onclick="triggerSpinWheel()" class="px-4 py-2.5 rounded-xl bg-accentGold text-darkBg font-extrabold text-xs sm:text-sm">
+
+Zungusha Sasa (+50,000 TZS)
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =================================================================== -->
+
+<!-- WITHDRAW FUNDS TAB -->
+
+<!-- =================================================================== -->
+
+<section id="tab-content-withdraw" class="space-y-5 hidden">
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-4 shadow-xl">
+
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderCol pb-3">
+
+<div>
+
+<h3 class="text-lg font-extrabold text-accentGold">Withdraw Funds</h3>
+
+<p class="text-xs sm:text-sm text-gray-300">Salio lako linalopatikana (Main Balance): <b id="withdraw-page-balance" class="text-green-400">0.00 TZS</b></p>
+
+</div>
+
+<button id="withdraw-status-badge-btn" type="button" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border">
+
+<i id="withdraw-status-icon"></i>
+
+<span id="withdraw-status-label"></span>
+
+</button>
+
+</div>
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-300">Mtandao (Network)</label>
+
+<select id="withdraw-network" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-accentGold">
+
+<option value="M-Pesa">Vodacom M-Pesa</option>
+
+<option value="Mixx by Yas">Mixx by Yas (Tigo Pesa)</option>
+
+<option value="Airtel Money">Airtel Money</option>
+
+<option value="HaloPesa">HaloPesa</option>
+
+</select>
+
+</div>
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-300">Chanzo cha Salio</label>
+
+<select id="withdraw-source-type" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-accentGold">
+
+<option value="Main Balance">Main Balance</option>
+
+<option value="Chat & Marketplace">Chat & Marketplace</option>
+
+</select>
+
+</div>
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-300">Namba ya Simu (07XXXXXXXX)</label>
+
+<input id="withdraw-phone" type="tel" placeholder="07xxxxxxxx" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-accentGold">
+
+</div>
+
+<div class="space-y-1.5">
+
+<label class="block text-xs sm:text-sm font-semibold text-gray-300">Kiasi cha Kutoa (TZS)</label>
+
+<input id="withdraw-input-amount" type="number" min="1" placeholder="Mfano: 15000" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-accentGold">
+
+</div>
+
+</div>
+
+
+
+<button id="confirm-withdraw-btn" type="button" onclick="submitWithdrawal()" class="w-full bg-accentGold hover:bg-opacity-90 text-darkBg font-extrabold py-3.5 rounded-xl text-xs sm:text-sm transition shadow-md">
+
+Thibitisha Ombi la Kutoa Pesa →
+
+</button>
+
+</div>
+
+
+
+<div class="bg-cardBg border border-borderCol rounded-2xl p-6 space-y-3 shadow">
+
+<h4 class="text-sm sm:text-base font-extrabold text-accentGold">Historia ya Miamala ya Kutoa Pesa</h4>
+
+<div id="withdraw-history-list" class="space-y-2.5 text-xs sm:text-sm text-gray-300"></div>
+
+</div>
+
+</section>
+
+
+
+</main>
+
+</div>
+
+</div>
+
+
+
+<!-- ===================================================================== -->
+
+<!-- COMPLETE JAVASCRIPT + PWA + LOCALSTORAGE PERSISTENCE -->
+
+<!-- ===================================================================== -->
+
+<script>
+
+// Weka faili la sauti la maelekezo (./maelekezo.mp3) au linki ya moja kwa moja (.mp3 / .m4a / .ogg / .wav) hapa.
+
+const WELCOME_VOICE_URL = "./maelekezo.mp3";
+
+
+
+const STORAGE_KEY = "swahili_digital_persistent_state_v1";
+
+
+
+let isAccountActive = false;
+
+let loggedInUsername = "Swahili Digital";
+
+let netIncome = 0;
+
+let availableBalance = 0;
+
+let totalWithdrawn = 0;
+
+let mpesaWalletBalance = 125000;
+
+let unreadNotificationsCount = 1;
+
+let accountNotifications = [
+
+{
+
+type: "system_notice",
+
+title: "Akaunti Bado Haijawashwa",
+
+message: "Akaunti yako bado haijawashwa — fungua akaunti yako na kuverify kwa kulipia 15,000 TZS (mara moja tu) ili kuanza kuposti, kuchati na kupokea malipo.",
+
+time: "Leo",
+
+showRegisterCta: true
+
+}
+
+];
+
+let withdrawHistory = [];
+
+const taskEarnings = {
+
+chat: 0,
+
+post: 0,
+
+youtube: 0,
+
+tiktok: 0,
+
+whatsapp: 0,
+
+ads: 0,
+
+trivia: 0,
+
+translate: 0,
+
+spin: 0
+
+};
+
+
+
+let deferredPwaInstallPrompt = null;
+
+let isBackgroundVoicePlaying = false;
+
+let voiceAutoPlayAttempted = false;
+
+const BASE_BG_VOLUME = 0.85;
+
+let bgDuckTimeout = null;
+
+
+
+function syncBackgroundVoiceButtons() {
+
+const iconEl = document.getElementById("bg-voice-icon");
+
+const btnEl = document.getElementById("bg-voice-toggle-btn");
+
+if (!iconEl) return;
+
+iconEl.className = isBackgroundVoicePlaying ? "fa-solid fa-pause text-sm" : "fa-solid fa-play text-sm";
+
+if (btnEl) {
+
+btnEl.setAttribute("aria-label", isBackgroundVoicePlaying ? "Pause" : "Play");
+
+btnEl.setAttribute("title", isBackgroundVoicePlaying ? "Pause" : "Play");
+
+}
+
+}
+
+
+
+function ensureVoiceSrcReady() {
+
+const audioEl = document.getElementById("background-voice-audio");
+
+if (!audioEl) return null;
+
+const currentAttr = audioEl.getAttribute("src") || "";
+
+if (!currentAttr && WELCOME_VOICE_URL) {
+
+audioEl.src = WELCOME_VOICE_URL;
+
+}
+
+return audioEl;
+
+}
+
+
+
+function playWelcomeVoiceNow() {
+
+const audioEl = ensureVoiceSrcReady();
+
+if (!audioEl) return;
+
+audioEl.volume = BASE_BG_VOLUME;
+
+audioEl.play().then(() => {
+
+isBackgroundVoicePlaying = true;
+
+syncBackgroundVoiceButtons();
+
+}).catch(() => {
+
+isBackgroundVoicePlaying = !audioEl.paused;
+
+syncBackgroundVoiceButtons();
+
+});
+
+}
+
+
+
+function handleVoiceControlClick() {
+
+const audioEl = ensureVoiceSrcReady();
+
+if (!audioEl) return;
+
+
+
+if (audioEl.paused) {
+
+playWelcomeVoiceNow();
+
+} else {
+
+audioEl.pause();
+
+isBackgroundVoicePlaying = false;
+
+syncBackgroundVoiceButtons();
+
+}
+
+}
+
+
+
+function duckBackgroundVoiceDuringAlert(durationMs = 2200) {
+
+const audioEl = document.getElementById("background-voice-audio");
+
+if (!audioEl || audioEl.paused) return;
+
+audioEl.volume = 0.08;
+
+clearTimeout(bgDuckTimeout);
+
+bgDuckTimeout = setTimeout(() => {
+
+if (audioEl && !audioEl.paused) {
+
+audioEl.volume = BASE_BG_VOLUME;
+
+}
+
+}, durationMs);
+
+}
+
+
+
+function registerServiceWorkerInline() {
+
+if (!("serviceWorker" in navigator)) return;
+
+if (window.location.protocol !== "https:" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+
+return;
+
+}
+
+const swCode = `
+
+const CACHE_NAME = "swahili-digital-cache-v1";
+
+self.addEventListener("install", (event) => {
+
+self.skipWaiting();
+
+});
+
+self.addEventListener("activate", (event) => {
+
+event.waitUntil(self.clients.claim());
+
+});
+
+self.addEventListener("fetch", (event) => {
+
+if (event.request.method !== "GET") return;
+
+event.respondWith(
+
+fetch(event.request).catch(() => caches.match(event.request))
+
+);
+
+});
+
+`;
+
+try {
+
+const swBlob = new Blob([swCode], { type: "application/javascript" });
+
+const swUrl = URL.createObjectURL(swBlob);
+
+navigator.serviceWorker.register(swUrl).catch(() => {});
+
+} catch (e) {}
+
+}
+
+
+
+window.addEventListener("beforeinstallprompt", (e) => {
+
+e.preventDefault();
+
+deferredPwaInstallPrompt = e;
+
+updateInstallModalStatus();
+
+});
+
+
+
+window.addEventListener("appinstalled", () => {
+
+deferredPwaInstallPrompt = null;
+
+updateInstallModalStatus();
+
+});
+
+
+
+function updateInstallModalStatus() {
+
+const noteEl = document.getElementById("pwa-install-status-note");
+
+if (!noteEl) return;
+
+if (deferredPwaInstallPrompt) {
+
+noteEl.innerText = "App iko tayari kusakinishwa moja kwa moja kwenye kifaa chako.";
+
+} else {
+
+noteEl.innerText = "Ukitumia HTTPS au kivinjari kinachotumia PWA, gusa Sakinisha Sasa au tumia menyu ya kivinjari kuweka kwenye simu.";
+
+}
+
+}
+
+
+
+function triggerNativePwaInstall() {
+
+if (deferredPwaInstallPrompt) {
+
+deferredPwaInstallPrompt.prompt();
+
+deferredPwaInstallPrompt.userChoice.then(() => {
+
+deferredPwaInstallPrompt = null;
+
+updateInstallModalStatus();
+
+closeInstallModal();
+
+}).catch(() => {});
+
+} else {
+
+updateInstallModalStatus();
+
+alert("Ili kuiweka moja kwa moja kwenye simu yako, gusa nukta tatu (⋮) au Share kwenye kivinjari chako kisha chagua 'Install App' / 'Add to Home screen'.");
+
+}
+
+}
+
+
+
+function savePersistentState() {
+
+try {
+
+const cleanHistory = withdrawHistory.map(item => {
+
+const copy = Object.assign({}, item);
+
+if (copy.status === "Pending") {
+
+copy.status = "Approved";
+
+delete copy.remainingSec;
+
+}
+
+return copy;
+
+});
+
+
+
+const payload = {
+
+isAccountActive,
+
+loggedInUsername,
+
+netIncome,
+
+availableBalance,
+
+totalWithdrawn,
+
+mpesaWalletBalance,
+
+unreadNotificationsCount,
+
+accountNotifications: accountNotifications.slice(0, 30),
+
+withdrawHistory: cleanHistory.slice(0, 30),
+
+taskEarnings: Object.assign({}, taskEarnings),
+
+productStates: Object.assign({}, productStates),
+
+manualCycleOffset
+
+};
+
+localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+
+} catch (e) {}
+
+}
+
+
+
+function loadPersistentState() {
+
+try {
+
+const raw = localStorage.getItem(STORAGE_KEY);
+
+if (!raw) return false;
+
+const data = JSON.parse(raw);
+
+if (!data || typeof data !== "object") return false;
+
+
+
+if (typeof data.isAccountActive === "boolean") isAccountActive = data.isAccountActive;
+
+if (typeof data.loggedInUsername === "string" && data.loggedInUsername.trim()) {
+
+loggedInUsername = data.loggedInUsername.trim();
+
+}
+
+if (typeof data.netIncome === "number" && !Number.isNaN(data.netIncome)) netIncome = data.netIncome;
+
+if (typeof data.availableBalance === "number" && !Number.isNaN(data.availableBalance)) availableBalance = data.availableBalance;
+
+if (typeof data.totalWithdrawn === "number" && !Number.isNaN(data.totalWithdrawn)) totalWithdrawn = data.totalWithdrawn;
+
+if (typeof data.mpesaWalletBalance === "number" && !Number.isNaN(data.mpesaWalletBalance)) mpesaWalletBalance = data.mpesaWalletBalance;
+
+if (typeof data.unreadNotificationsCount === "number" && !Number.isNaN(data.unreadNotificationsCount)) {
+
+unreadNotificationsCount = data.unreadNotificationsCount;
+
+}
+
+if (Array.isArray(data.accountNotifications)) {
+
+accountNotifications = data.accountNotifications;
+
+}
+
+if (Array.isArray(data.withdrawHistory)) {
+
+withdrawHistory = data.withdrawHistory;
+
+}
+
+if (data.taskEarnings && typeof data.taskEarnings === "object") {
+
+for (const k in taskEarnings) {
+
+if (typeof data.taskEarnings[k] === "number" && !Number.isNaN(data.taskEarnings[k])) {
+
+taskEarnings[k] = data.taskEarnings[k];
+
+}
+
+}
+
+}
+
+if (typeof data.manualCycleOffset === "number" && !Number.isNaN(data.manualCycleOffset)) {
+
+manualCycleOffset = data.manualCycleOffset;
+
+}
+
+return true;
+
+} catch (e) {
+
+return false;
+
+}
+
+}
+
+
+
+let currentActiveUser = null;
+
+let selectedChatDurationMin = 5;
+
+let selectedChatSplitReward = 0;
+
+let pendingDurationUserId = null;
+
+let currentInvitedUserId = 1;
+
+let chatTimerInterval = null;
+
+const IN_CHAT_TIMER_SECONDS = 90;
+
+let totalSessionSeconds = IN_CHAT_TIMER_SECONDS;
+
+let timerSeconds = IN_CHAT_TIMER_SECONDS;
+
+let rewardGiven = false;
+
+const replyIndexByUser = {};
+
+const activeReplyIndexByUser = {};
+
+
+
+let loginCongratsTimer = null;
+
+let smsAutoHideTimer = null;
+
+let smsHideAnimationTimer = null;
+
+let isProcessingWithdrawal = false;
+
+let withdrawCountdownInterval = null;
+
+let withdrawVerifyTimeout = null;
+
+
+
+function togglePasswordVisibility(inputId, btnEl) {
+
+const input = document.getElementById(inputId);
+
+if (!input) return;
+
+const isPassword = input.type === 'password';
+
+input.type = isPassword ? 'text' : 'password';
+
+if (btnEl) {
+
+btnEl.innerHTML = isPassword
+
+? '<i class="fa-solid fa-eye-slash"></i>'
+
+: '<i class="fa-solid fa-eye"></i>';
+
+}
+
+}
+
+
+
+function showPageVeil() {
+
+const veil = document.getElementById('page-cover-veil');
+
+if (veil) {
+
+veil.classList.add('active');
+
+veil.classList.remove('hidden');
+
+}
+
+}
+
+
+
+function hidePageVeil() {
+
+const veil = document.getElementById('page-cover-veil');
+
+if (veil) {
+
+veil.classList.remove('active');
+
+veil.classList.add('hidden');
+
+}
+
+}
+
+
+
+function closeBackdropOverlays() {
+
+hidePageVeil();
+
+closeAccountNotificationsPanel();
+
+closeChatDurationModal();
+
+const sidebar = document.getElementById('sidebar');
+
+if (sidebar && window.innerWidth < 768) {
+
+sidebar.classList.add('hidden');
+
+}
+
+}
+
+
+
+function spawnLoginConfetti() {
+
+const colors = ['#D4AF37', '#22c55e', '#FDE047', '#E25822', '#4ADE80'];
+
+for (let i = 0; i < 44; i++) {
+
+const piece = document.createElement('div');
+
+piece.className = 'login-confetti-piece';
+
+piece.style.left = (Math.random() * 100) + 'vw';
+
+piece.style.backgroundColor = colors[i % colors.length];
+
+piece.style.animationDuration = (1.6 + Math.random() * 1.3).toFixed(2) + 's';
+
+piece.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
+
+document.body.appendChild(piece);
+
+setTimeout(() => piece.remove(), 3300);
+
+}
+
+}
+
+
+
+function showLoginCongratsCelebration(username) {
+
+const cleanUser = username && username.trim() ? username.trim() : 'Swahili Digital';
+
+const toast = document.getElementById('login-congrats-toast');
+
+const heading = document.getElementById('login-congrats-heading');
+
+if (heading) {
+
+heading.innerText = `Congratulations ${cleanUser}! Akaunti yako iko ACTIVE tayari.`;
+
+}
+
+if (toast) {
+
+toast.classList.remove('hidden', 'sms-slide-out');
+
+toast.classList.add('sms-slide-in');
+
+}
+
+spawnLoginConfetti();
+
+playWithdrawalAlertSound();
+
+
+
+clearTimeout(loginCongratsTimer);
+
+loginCongratsTimer = setTimeout(() => {
+
+hideLoginCongratsToast();
+
+}, 5000);
+
+}
+
+
+
+function hideLoginCongratsToast() {
+
+clearTimeout(loginCongratsTimer);
+
+const toast = document.getElementById('login-congrats-toast');
+
+if (!toast || toast.classList.contains('hidden')) return;
+
+toast.classList.remove('sms-slide-in');
+
+toast.classList.add('sms-slide-out');
+
+setTimeout(() => {
+
+toast.classList.add('hidden');
+
+toast.classList.remove('sms-slide-out');
+
+}, 280);
+
+}
+
+
+
+function pushUnverifiedBellNotice(title, message) {
+
+const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+accountNotifications.unshift({
+
+type: "unverified_alert",
+
+title: title,
+
+message: message,
+
+time: nowTime,
+
+showRegisterCta: true
+
+});
+
+unreadNotificationsCount += 1;
+
+updateNotificationBadge();
+
+renderAccountNotifications();
+
+savePersistentState();
+
+}
+
+
+
+function pushBonusBellNotification(username, amount) {
+
+const amtFormatted = amount.toLocaleString(undefined, { minimumFractionDigits: 2 });
+
+const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+accountNotifications.unshift({
+
+type: "bonus_credited",
+
+amount: amount,
+
+amountFormatted: amtFormatted,
+
+username: username,
+
+time: nowTime
+
+});
+
+unreadNotificationsCount += 1;
+
+updateNotificationBadge();
+
+renderAccountNotifications();
+
+savePersistentState();
+
+}
+
+
+
+function showActiveBonusBanner(username) {
+
+const amtFormatted = "20,000.00 TZS";
+
+const balFormatted = availableBalance.toLocaleString(undefined, { minimumFractionDigits: 2 });
+
+showTopMpesaBanner(
+
+`Bonus yako ya <b>${amtFormatted}</b> imewekwa tayari kwenye akaunti ya <b>${username}</b> (Salio sasa: <b>${balFormatted} TZS</b>). Unaweza kutoa (Withdraw) sasa.`,
+
+{
+
+titleHtml: 'SWAHILI DIGITAL • TAARIFA YA BONUS',
+
+showRegisterButton: false,
+
+showBonusActions: true,
+
+durationMs: 9000
+
+}
+
+);
+
+}
+
+
+
+function logoutToAccountStart() {
+
+closeBackdropOverlays();
+
+hideLoginCongratsToast();
+
+hideTopMpesaBanner();
+
+clearInterval(chatTimerInterval);
+
+currentActiveUser = null;
+
+
+
+const activeChatBox = document.getElementById('active-chat-box');
+
+if (activeChatBox) activeChatBox.classList.add('hidden');
+
+
+
+isAccountActive = false;
+
+loggedInUsername = "Swahili Digital";
+
+availableBalance = 0;
+
+netIncome = 0;
+
+totalWithdrawn = 0;
+
+updateBalanceDisplays();
+
+savePersistentState();
+
+
+
+const welcomeName = document.getElementById('user-welcome-name');
+
+const welcomeCheck = document.getElementById('user-verified-check');
+
+const subWelcome = document.getElementById('user-sub-welcome-display');
+
+const activePill = document.getElementById('dashboard-active-status-pill');
+
+const funCtaWrapper = document.getElementById('fun-account-cta-wrapper');
+
+const dashLogoutBtn = document.getElementById('dashboard-logout-btn');
+
+const sidebarLogoutBox = document.getElementById('sidebar-logout-box');
+
+const notifVerifiedPill = document.getElementById('notif-verified-pill');
+
+const noticeMainText = document.getElementById('welcome-notice-main-text');
+
+const noticeWarningText = document.getElementById('welcome-notice-warning-text');
+
+const bottomRegBox = document.getElementById('bottom-register-cta-box');
+
+
+
+if (welcomeName) welcomeName.innerText = 'Welcome Swahili Digital';
+
+if (welcomeCheck) welcomeCheck.classList.add('hidden');
+
+if (subWelcome) subWelcome.innerText = 'Pata kipato online 💰';
+
+if (activePill) {
+
+activePill.classList.add('hidden');
+
+activePill.classList.remove('inline-flex');
+
+}
+
+if (funCtaWrapper) funCtaWrapper.classList.remove('hidden');
+
+if (dashLogoutBtn) dashLogoutBtn.classList.add('hidden');
+
+if (sidebarLogoutBox) sidebarLogoutBox.classList.add('hidden');
+
+if (notifVerifiedPill) {
+
+notifVerifiedPill.classList.add('hidden');
+
+notifVerifiedPill.classList.remove('inline-flex');
+
+}
+
+if (noticeMainText) {
+
+noticeMainText.innerHTML = 'Unahitajika kuwa na account yako? ni rahisi sana — gusa <b>FUNGUA ACCOUNT</b> itakupeleka kuweka taarifa zako baada ya kujisajili. Ada ya kulipia ku-verify account yako ni <span class="text-xs sm:text-sm text-yellow-400 font-bold">15,000 TZS 💰</span> inayolipwa mara moja tu, na baada ya malipo utapata access ya kuingia moja kwa moja kwenye account yako. HAPPY MONEY DAY 🎉.';
+
+}
+
+if (noticeWarningText) noticeWarningText.classList.remove('hidden');
+
+if (bottomRegBox) bottomRegBox.classList.remove('hidden');
+
+
+
+const headerActiveBadge = document.getElementById('header-active-badge');
+
+const sidebarBrandTitle = document.getElementById('sidebar-brand-title');
+
+const sidebarBrandSub = document.getElementById('sidebar-brand-sub');
+
+const sidebarStatusLabel = document.getElementById('sidebar-status-label');
+
+const sidebarStatusBadge = document.getElementById('sidebar-status-badge');
+
+const sidebarFooterAuth = document.getElementById('sidebar-footer-auth');
+
+
+
+if (headerActiveBadge) {
+
+headerActiveBadge.classList.add('hidden');
+
+headerActiveBadge.classList.remove('inline-flex');
+
+}
+
+if (sidebarBrandTitle) sidebarBrandTitle.innerText = '𝐃𝐈𝐆𝐈𝐓𝐀𝐋 𝐂𝐇𝐀𝐓';
+
+if (sidebarBrandSub) {
+
+sidebarBrandSub.innerText = 'MENU';
+
+sidebarBrandSub.classList.remove('text-green-400');
+
+sidebarBrandSub.classList.add('text-white');
+
+}
+
+if (sidebarStatusLabel) sidebarStatusLabel.innerText = 'All Tasks';
+
+if (sidebarStatusBadge) {
+
+sidebarStatusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-600/40 text-green-300 border border-green-500/20';
+
+sidebarStatusBadge.innerText = 'ACTIVE';
+
+}
+
+if (sidebarFooterAuth) sidebarFooterAuth.classList.remove('hidden');
+
+
+
+['badge-net-status', 'badge-main-status', 'badge-third-status'].forEach(id => {
+
+const el = document.getElementById(id);
+
+if (el) el.innerText = 'Active';
+
+});
+
+const thirdTitle = document.getElementById('card-third-title');
+
+const thirdLine1 = document.getElementById('card-third-line1');
+
+const thirdLine2 = document.getElementById('card-third-line2');
+
+if (thirdTitle) thirdTitle.innerText = 'BONUS / EXPENSES';
+
+if (thirdLine1) thirdLine1.innerText = 'Bonus: 20,000.00 TZS';
+
+if (thirdLine2) {
+
+thirdLine2.innerText = 'Activation Fee: 15,000 TZS';
+
+thirdLine2.classList.remove('text-green-300');
+
+thirdLine2.classList.add('text-white');
+
+}
+
+
+
+renderMarketplaceProducts();
+
+renderWithdrawHistory();
+
+switchTab('dashboard');
+
+
+
+const paymentPage = document.getElementById('payment-page');
+
+const authContainer = document.getElementById('auth-container');
+
+if (paymentPage) paymentPage.classList.add('hidden');
+
+if (authContainer) authContainer.classList.remove('hidden');
+
+switchAuthTab('login');
+
+}
+
+
+
+let splashTitleText = "Welcome Swahili Digital";
+
+let splashSubText = "Pata kipato online 💰";
+
+let splashTypingTimer = null;
+
+let splashDismissTimer = null;
+
+
+
+function runSplashTypewriter() {
+
+const titleEl = document.getElementById('splash-welcome-heading');
+
+const subEl = document.getElementById('splash-sub-heading');
+
+if (!titleEl || !subEl) return;
+
+
+
+clearInterval(splashTypingTimer);
+
+clearTimeout(splashDismissTimer);
+
+titleEl.innerText = "";
+
+subEl.innerText = "";
+
+
+
+const titleChars = Array.from(splashTitleText);
+
+const subChars = Array.from(splashSubText);
+
+let i = 0;
+
+let j = 0;
+
+
+
+splashTypingTimer = setInterval(() => {
+
+if (i < titleChars.length) {
+
+titleEl.innerText += titleChars[i];
+
+i += 1;
+
+} else if (j < subChars.length) {
+
+subEl.innerText += subChars[j];
+
+j += 1;
+
+} else {
+
+clearInterval(splashTypingTimer);
+
+splashDismissTimer = setTimeout(() => {
+
+finishSplashAndOpenDashboard();
+
+}, 1400);
+
+}
+
+}, 125);
+
+}
+
+
+
+function revealMainDashboard() {
+
+const mainApp = document.getElementById('main-app');
+
+if (mainApp) {
+
+mainApp.classList.remove('invisible', 'opacity-0');
+
+mainApp.classList.add('opacity-100');
+
+}
+
+}
+
+
+
+function finishSplashAndOpenDashboard() {
+
+clearInterval(splashTypingTimer);
+
+clearTimeout(splashDismissTimer);
+
+revealMainDashboard();
+
+playWelcomeVoiceNow();
+
+const splash = document.getElementById('bonga-splash-screen');
+
+if (!splash || splash.dataset.closing === 'true') return;
+
+splash.dataset.closing = 'true';
+
+splash.classList.add('splash-fade-out');
+
+setTimeout(() => {
+
+if (splash && splash.parentNode) splash.remove();
+
+}, 650);
+
+}
+
+
+
+function skipSplashScreen() {
+
+finishSplashAndOpenDashboard();
+
+}
+
+
+
+function getAudioContext() {
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+if (!AudioCtx) return null;
+
+if (!window.__swahiliAudioCtx) {
+
+window.__swahiliAudioCtx = new AudioCtx();
+
+}
+
+if (window.__swahiliAudioCtx.state === 'suspended') {
+
+window.__swahiliAudioCtx.resume().catch(() => {});
+
+}
+
+return window.__swahiliAudioCtx;
+
+}
+
+
+
+function playChatNotificationSound() {
+
+duckBackgroundVoiceDuringAlert(1800);
+
+try {
+
+const ctx = getAudioContext();
+
+if (!ctx) return;
+
+const now = ctx.currentTime;
+
+const chimeNotes = [
+
+{ freq: 880.00, start: 0.00, dur: 0.11 },
+
+{ freq: 1174.66, start: 0.11, dur: 0.11 },
+
+{ freq: 1760.00, start: 0.22, dur: 0.24 }
+
+];
+
+chimeNotes.forEach(n => {
+
+const osc = ctx.createOscillator();
+
+const gain = ctx.createGain();
+
+osc.type = 'sine';
+
+osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+gain.gain.setValueAtTime(0.001, now + n.start);
+
+gain.gain.exponentialRampToValueAtTime(0.22, now + n.start + 0.02);
+
+gain.gain.exponentialRampToValueAtTime(0.0008, now + n.start + n.dur);
+
+osc.connect(gain);
+
+gain.connect(ctx.destination);
+
+osc.start(now + n.start);
+
+osc.stop(now + n.start + n.dur + 0.03);
+
+});
+
+} catch (e) {}
+
+}
+
+
+
+function playWithdrawalAlertSound() {
+
+duckBackgroundVoiceDuringAlert(2000);
+
+try {
+
+const ctx = getAudioContext();
+
+if (!ctx) return;
+
+const now = ctx.currentTime;
+
+const alertTone = [
+
+{ freq: 1046.50, start: 0.00, dur: 0.08, type: 'triangle' },
+
+{ freq: 1567.98, start: 0.08, dur: 0.08, type: 'triangle' },
+
+{ freq: 1318.51, start: 0.18, dur: 0.08, type: 'sine' },
+
+{ freq: 2093.00, start: 0.26, dur: 0.26, type: 'sine' }
+
+];
+
+alertTone.forEach(n => {
+
+const osc = ctx.createOscillator();
+
+const gain = ctx.createGain();
+
+osc.type = n.type;
+
+osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+gain.gain.setValueAtTime(0.001, now + n.start);
+
+gain.gain.exponentialRampToValueAtTime(0.25, now + n.start + 0.015);
+
+gain.gain.exponentialRampToValueAtTime(0.0008, now + n.start + n.dur);
+
+osc.connect(gain);
+
+gain.connect(ctx.destination);
+
+osc.start(now + n.start);
+
+osc.stop(now + n.start + n.dur + 0.03);
+
+});
+
+} catch (e) {}
+
+}
+
+
+
+function toggleAccountNotificationsPanel() {
+
+const panel = document.getElementById('account-notifications-panel');
+
+if (!panel) return;
+
+const willOpen = panel.classList.contains('hidden');
+
+panel.classList.toggle('hidden');
+
+if (willOpen) {
+
+showPageVeil();
+
+unreadNotificationsCount = 0;
+
+updateNotificationBadge();
+
+renderAccountNotifications();
+
+savePersistentState();
+
+} else {
+
+hidePageVeil();
+
+}
+
+}
+
+
+
+function closeAccountNotificationsPanel() {
+
+const panel = document.getElementById('account-notifications-panel');
+
+if (panel) panel.classList.add('hidden');
+
+hidePageVeil();
+
+}
+
+
+
+function updateNotificationBadge() {
+
+const badge = document.getElementById('account-notif-badge');
+
+if (!badge) return;
+
+if (unreadNotificationsCount > 0) {
+
+badge.innerText = String(unreadNotificationsCount);
+
+badge.classList.remove('hidden');
+
+badge.classList.add('flex');
+
+} else {
+
+badge.classList.add('hidden');
+
+badge.classList.remove('flex');
+
+}
+
+}
+
+
+
+function pushPaymentNotification(sourceLabel, amount) {
+
+netIncome += amount;
+
+availableBalance += amount;
+
+updateBalanceDisplays();
+
+playChatNotificationSound();
+
+
+
+const rewardFormatted = amount.toLocaleString(undefined, { minimumFractionDigits: 2 });
+
+const balanceAfterFormatted = availableBalance.toLocaleString(undefined, { minimumFractionDigits: 2 });
+
+const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+
+
+accountNotifications.unshift({
+
+type: "payment_received",
+
+amount: amount,
+
+amountFormatted: rewardFormatted,
+
+balanceAfterFormatted: balanceAfterFormatted,
+
+sourceLabel: sourceLabel,
+
+time: nowTime
+
+});
+
+
+
+unreadNotificationsCount += 1;
+
+updateNotificationBadge();
+
+renderAccountNotifications();
+
+savePersistentState();
+
+}
+
+
+
+function renderAccountNotifications() {
+
+const list = document.getElementById('account-notifications-list');
+
+if (!list) return;
+
+if (accountNotifications.length === 0) {
+
+list.innerHTML = '<p class="text-gray-300 py-2">Hakuna arifa mpya kwa sasa.</p>';
+
+return;
+
+}
+
+list.innerHTML = accountNotifications.map(n => {
+
+if (n.type === "system_notice" || n.type === "unverified_alert") {
+
+return `
+
+<div class="p-3.5 bg-gradient-to-r from-red-950/90 to-[#1A120D] border border-red-500/75 border-l-4 border-l-red-500 rounded-xl text-white space-y-2.5">
+
+<div class="flex items-center justify-between gap-2">
+
+<span class="font-extrabold text-red-300 text-xs sm:text-sm flex items-center gap-1.5">
+
+<i class="fa-solid fa-circle-exclamation text-red-400"></i> ${n.title}
+
+</span>
+
+<span class="text-xs font-mono text-red-200/80">${n.time}</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-gray-100 leading-relaxed">${n.message}</p>
+
+<button type="button" onclick="closeAccountNotificationsPanel(); openRegisterModal();" class="w-full bg-red-600 hover:bg-red-500 text-white font-extrabold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5">
+
+<i class="fa-solid fa-user-plus"></i> Fungua / Washa Account Sasa →
+
+</button>
+
+</div>
+
+`;
+
+}
+
+if (n.type === "bonus_credited") {
+
+return `
+
+<div class="p-3.5 bg-gradient-to-r from-emerald-950/90 to-cardBg border border-green-400/70 rounded-xl text-white space-y-2">
+
+<div class="flex items-center justify-between gap-2">
+
+<span class="font-extrabold text-green-300 text-xs sm:text-sm flex items-center gap-1.5">
+
+<i class="fa-solid fa-gift text-accentGold"></i> Bonus Imewekwa (${n.amountFormatted} TZS)
+
+</span>
+
+<span class="text-xs font-mono text-gray-300">${n.time}</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-white leading-relaxed">
+
+Bonus yako ya <b class="text-green-400">${n.amountFormatted} TZS</b> imewekwa tayari kwenye akaunti yako. Unaweza kutoa (Withdraw) sasa.
+
+</p>
+
+<div class="flex gap-2 pt-1">
+
+<button type="button" onclick="closeAccountNotificationsPanel(); goToWithdrawFromChat(${n.amount});" class="flex-1 bg-accentGold text-darkBg font-extrabold py-2 rounded-lg text-xs hover:bg-opacity-90 transition">
+
+Withdraw
+
+</button>
+
+<button type="button" onclick="closeAccountNotificationsPanel()" class="px-3.5 py-2 rounded-lg bg-[#18120B] hover:bg-cardHover border border-borderCol text-gray-200 font-bold text-xs transition">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+return `
+
+<div class="p-3.5 bg-gradient-to-r from-emerald-950/90 to-cardBg border border-green-400/70 rounded-xl text-white space-y-2">
+
+<div class="flex items-center justify-between gap-2">
+
+<span class="font-extrabold text-green-300 text-xs sm:text-sm flex items-center gap-1.5">
+
+<i class="fa-solid fa-circle-check text-green-400"></i> Umefanikiwa Kulipwa!
+
+</span>
+
+<span class="text-xs font-mono text-gray-300">${n.time}</span>
+
+</div>
+
+<p class="text-xs sm:text-sm text-white leading-relaxed">
+
+Umepokea malipo ya <b class="text-green-400">${n.amountFormatted} TZS</b> kutoka <b class="uppercase text-accentGold">DIGITAL TECH</b> kutokana na <b>${n.sourceLabel}</b>. Salio lako la sasa ni <b class="text-accentGold">${n.balanceAfterFormatted} TZS</b>.
+
+</p>
+
+<button type="button" onclick="closeAccountNotificationsPanel(); goToWithdrawFromChat(${n.amount});" class="w-full bg-accentGold text-darkBg font-extrabold py-2 rounded-lg text-xs hover:bg-opacity-90 transition flex items-center justify-center gap-1.5 mt-1">
+
+<i class="fa-solid fa-money-bill-transfer"></i> Withdraw Sasa →
+
+</button>
+
+</div>
+
+`;
+
+}).join('');
+
+}
+
+
+
+function showTopMpesaBanner(smsText, options = {}) {
+
+const banner = document.getElementById('top-mpesa-banner');
+
+const headerRow = document.getElementById('top-mpesa-header-row');
+
+const titleEl = document.getElementById('top-mpesa-banner-title');
+
+const timeEl = document.getElementById('top-mpesa-banner-time');
+
+const body = document.getElementById('top-mpesa-banner-body');
+
+const actionEl = document.getElementById('top-mpesa-banner-action');
+
+const bonusActionsEl = document.getElementById('top-mpesa-bonus-actions');
+
+const sideBadge = document.getElementById('top-mpesa-side-badge');
+
+const iconEl = document.getElementById('top-mpesa-icon');
+
+const iconBox = document.getElementById('top-mpesa-icon-box');
+
+if (!banner || !body) return;
+
+
+
+clearTimeout(smsAutoHideTimer);
+
+clearTimeout(smsHideAnimationTimer);
+
+
+
+const isMpesaSms = Boolean(options.isMpesaSms);
+
+const isAccountAlert = Boolean(options.isAccountAlert || options.showRegisterButton);
+
+
+
+if (headerRow) {
+
+headerRow.classList.toggle('hidden', isMpesaSms);
+
+}
+
+if (sideBadge) {
+
+sideBadge.classList.toggle('hidden', !isMpesaSms);
+
+sideBadge.classList.toggle('flex', isMpesaSms);
+
+}
+
+
+
+if (isAccountAlert) {
+
+banner.className = 'fixed top-2.5 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-xl z-[95] bg-[#1F1212] border border-red-500/75 border-l-4 border-l-red-500 rounded-xl px-3.5 py-2.5 shadow-2xl';
+
+if (iconBox) {
+
+iconBox.className = 'w-8 h-8 rounded-full bg-red-600/25 border border-red-500/70 flex items-center justify-center text-red-400 shrink-0 mt-0.5';
+
+}
+
+if (iconEl) {
+
+iconEl.className = 'fa-solid fa-circle-exclamation text-xs text-red-400';
+
+}
+
+} else {
+
+banner.className = 'fixed top-2.5 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-xl z-[95] bg-[#24262B] border border-[#494D56] rounded-xl px-3.5 py-2.5 shadow-xl';
+
+if (iconEl) {
+
+iconEl.className = isMpesaSms ? 'fa-solid fa-user text-xs text-white' : 'fa-solid fa-bell text-xs text-accentGold';
+
+}
+
+if (iconBox) {
+
+iconBox.className = isMpesaSms
+
+? 'w-8 h-8 rounded-full bg-red-600/80 border border-red-400/60 flex items-center justify-center text-white shrink-0 mt-0.5'
+
+: 'w-8 h-8 rounded-full bg-[#353840] border border-[#565A64] flex items-center justify-center text-accentGold shrink-0 mt-0.5';
+
+}
+
+}
+
+
+
+if (titleEl) {
+
+titleEl.innerHTML = options.titleHtml || 'SWAHILI DIGITAL • TAARIFA YA ACCOUNT';
+
+}
+
+if (timeEl) {
+
+timeEl.innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+}
+
+body.innerHTML = smsText;
+
+if (actionEl) {
+
+actionEl.classList.toggle('hidden', !options.showRegisterButton);
+
+}
+
+if (bonusActionsEl) {
+
+bonusActionsEl.classList.toggle('hidden', !options.showBonusActions);
+
+}
+
+banner.classList.remove('hidden', 'sms-slide-in', 'sms-slide-out');
+
+void banner.offsetWidth;
+
+banner.classList.add('sms-slide-in');
+
+playWithdrawalAlertSound();
+
+
+
+const duration = options.durationMs || 6500;
+
+smsAutoHideTimer = setTimeout(() => {
+
+hideTopMpesaBanner();
+
+}, duration);
+
+}
+
+
+
+function hideTopMpesaBanner() {
+
+clearTimeout(smsAutoHideTimer);
+
+clearTimeout(smsHideAnimationTimer);
+
+const banner = document.getElementById('top-mpesa-banner');
+
+if (!banner || banner.classList.contains('hidden')) return;
+
+banner.classList.remove('sms-slide-in');
+
+banner.classList.add('sms-slide-out');
+
+smsHideAnimationTimer = setTimeout(() => {
+
+banner.classList.add('hidden');
+
+banner.classList.remove('sms-slide-out');
+
+}, 300);
+
+}
+
+
+
+function generateMpesaCode() {
+
+const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+let code = "DKT";
+
+for (let i = 0; i < 7; i++) {
+
+code += chars.charAt(Math.floor(Math.random() * chars.length));
+
+}
+
+return code;
+
+}
+
+
+
+function formatMpesaTimestamp(dateObj = new Date()) {
+
+const dd = String(dateObj.getDate()).padStart(2, '0');
+
+const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+
+const yy = String(dateObj.getFullYear()).slice(-2);
+
+let hours = dateObj.getHours();
+
+const mins = String(dateObj.getMinutes()).padStart(2, '0');
+
+const ampm = hours >= 12 ? 'PM' : 'AM';
+
+hours = hours % 12 || 12;
+
+return `${dd}/${mm}/${yy} saa ${hours}:${mins} ${ampm}`;
+
+}
+
+
+
+function buildMpesaConfirmationSms(code, amount, phone, updatedMpesaBalance) {
+
+const stamp = formatMpesaTimestamp(new Date());
+
+const amtStr = amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const balStr = updatedMpesaBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+return `${code} imethibitishwa. Umelipwa Tsh${amtStr} kutoka kwa <b class="uppercase text-white">LIPA DIGITAL TECH</b> kwenda namba ${phone} tarehe ${stamp}. Salio lako jipya la M-Pesa ni Tsh${balStr}.`;
+
+}
+
+
+
+function toggleWeeklyTimetable() {
+
+const body = document.getElementById('weekly-timetable-body');
+
+const arrow = document.getElementById('timetable-arrow-icon');
+
+const label = document.getElementById('timetable-toggle-label');
+
+if (!body) return;
+
+const isHidden = body.classList.toggle('hidden');
+
+if (arrow) arrow.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+
+if (label) label.innerText = isHidden ? 'Fungua Ratiba' : 'Funga Ratiba';
+
+}
+
+
+
+const dailyMarketplaceCatalog = [
+
+{
+
+title: "Aroma Diffuser Mist Maker",
+
+tag: "Mtaani & Nyumbani",
+
+photo: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&auto=format&fit=crop&q=85",
+
+payout: 5750,
+
+prePosted: true
+
+},
+
+{
+
+title: "Smartphone 5G Pro Edition",
+
+tag: "Elektroniki • Kariakoo",
+
+photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&auto=format&fit=crop&q=85",
+
+payout: 20450,
+
+prePosted: true
+
+},
+
+{
+
+title: "Slim Ultrabook Laptop 15\"",
+
+tag: "Ofisi & Masomo",
+
+photo: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&auto=format&fit=crop&q=85",
+
+payout: 14300,
+
+prePosted: false
+
+},
+
+{
+
+title: "Luxury Eau De Parfum 100ml",
+
+tag: "Urembo • Mtaani",
+
+photo: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&auto=format&fit=crop&q=85",
+
+payout: 8650,
+
+prePosted: false
+
+},
+
+{
+
+title: "Smart Fitness Watch Series",
+
+tag: "Vifaa • Mtandaoni",
+
+photo: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=85",
+
+payout: 11200,
+
+prePosted: false
+
+},
+
+{
+
+title: "Kofia & Miwani ya Kisasa",
+
+tag: "Fasihi & Mitindo",
+
+photo: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&auto=format&fit=crop&q=85",
+
+payout: 6400,
+
+prePosted: true
+
+},
+
+{
+
+title: "Powerbank 20,000mAh Fast",
+
+tag: "Vifaa vya Simu",
+
+photo: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500&auto=format&fit=crop&q=85",
+
+payout: 9500,
+
+prePosted: true
+
+},
+
+{
+
+title: "Viatu vya Mazoezi (Sneakers)",
+
+tag: "Mtaani • Mitindo",
+
+photo: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=85",
+
+payout: 12800,
+
+prePosted: false
+
+},
+
+{
+
+title: "Portable Bluetooth Speaker",
+
+tag: "Burudani • Mtaani",
+
+photo: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&auto=format&fit=crop&q=85",
+
+payout: 10200,
+
+prePosted: false
+
+},
+
+{
+
+title: "Mifuko ya Kisasa ya Mkononi",
+
+tag: "Mtaani • Biashara",
+
+photo: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&auto=format&fit=crop&q=85",
+
+payout: 7900,
+
+prePosted: false
+
+},
+
+{
+
+title: "Kamera Ndogo ya Vlog & Content",
+
+tag: "Content Creators",
+
+photo: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&auto=format&fit=crop&q=85",
+
+payout: 16500,
+
+prePosted: false
+
+}
+
+];
+
+
+
+function getDayOfYearIndex() {
+
+const now = new Date();
+
+const start = new Date(now.getFullYear(), 0, 0);
+
+const diff = now - start;
+
+const oneDay = 1000 * 60 * 60 * 24;
+
+return Math.floor(diff / oneDay);
+
+}
+
+
+
+let manualCycleOffset = 0;
+
+let marketplaceProducts = [];
+
+let productStates = {};
+
+const postVerifyTimers = {};
+
+
+
+function buildDailyMarketplaceSet() {
+
+const total = dailyMarketplaceCatalog.length;
+
+const batchSize = 6;
+
+const activeDayIndex = getDayOfYearIndex() + manualCycleOffset;
+
+const startIdx = ((activeDayIndex * batchSize) % total + total) % total;
+
+
+
+const picked = [];
+
+for (let i = 0; i < batchSize; i++) {
+
+const catalogItem = dailyMarketplaceCatalog[(startIdx + i) % total];
+
+const id = i + 1;
+
+picked.push({
+
+id: id,
+
+title: catalogItem.title,
+
+tag: `${catalogItem.tag} • Siku #${activeDayIndex + 1}`,
+
+photo: catalogItem.photo,
+
+payout: catalogItem.payout,
+
+prePosted: catalogItem.prePosted
+
+});
+
+if (!productStates[id]) {
+
+productStates[id] = catalogItem.prePosted ? 'ready_to_submit' : 'unposted';
+
+}
+
+}
+
+
+
+marketplaceProducts = picked;
+
+
+
+const cycleBadge = document.getElementById('marketplace-cycle-badge');
+
+if (cycleBadge) {
+
+cycleBadge.innerText = `🔄 Mzunguko wa Siku #${activeDayIndex + 1}`;
+
+}
+
+}
+
+
+
+function rotateMarketplaceCycle() {
+
+manualCycleOffset += 1;
+
+productStates = {};
+
+buildDailyMarketplaceSet();
+
+renderMarketplaceProducts();
+
+savePersistentState();
+
+}
+
+
+
+function renderMarketplaceProducts() {
+
+const grid = document.getElementById('marketplace-products-grid');
+
+if (!grid) return;
+
+
+
+if (!isAccountActive) {
+
+grid.innerHTML = marketplaceProducts.map(item => `
+
+<div class="bg-[#18120B] border border-borderCol hover:border-accentGold rounded-xl overflow-hidden flex flex-col justify-between transition shadow-md">
+
+<div>
+
+<div class="h-36 w-full bg-cardHover overflow-hidden relative">
+
+<img src="${item.photo}" alt="${item.title}" class="w-full h-full object-cover">
+
+<span class="absolute top-2 left-2 bg-black/75 text-accentGold text-[11px] font-bold px-2.5 py-0.5 rounded border border-accentGold/30">${item.tag}</span>
+
+</div>
+
+<div class="p-4 space-y-1.5">
+
+<div class="text-sm font-bold text-white truncate">${item.title}</div>
+
+<div class="text-xs sm:text-sm text-gray-300">Malipo ya Posti: <b class="text-green-400">+${item.payout.toLocaleString()} TZS</b></div>
+
+</div>
+
+</div>
+
+<div class="px-4 pb-4">
+
+<button type="button" onclick="postMarketplaceProduct(${item.id})" class="w-full bg-accentGold hover:bg-opacity-90 text-darkBg font-extrabold py-2.5 rounded-lg text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow">
+
+<i class="fa-solid fa-paper-plane"></i> Posti Sasa
+
+</button>
+
+</div>
+
+</div>
+
+`).join('');
+
+return;
+
+}
+
+
+
+grid.innerHTML = marketplaceProducts.map(item => {
+
+const state = productStates[item.id] || (item.prePosted ? 'ready_to_submit' : 'unposted');
+
+
+
+let statusPill = `<span class="absolute top-2 left-2 bg-black/75 text-accentGold text-[11px] font-bold px-2.5 py-0.5 rounded border border-accentGold/30">${item.tag}</span>`;
+
+let statusNote = `<div class="text-xs sm:text-sm text-gray-300">Malipo ya Posti: <b class="text-green-400">+${item.payout.toLocaleString()} TZS</b></div>`;
+
+let actionBtn = `
+
+<button type="button" onclick="postMarketplaceProduct(${item.id})" class="w-full bg-accentGold hover:bg-opacity-90 text-darkBg font-extrabold py-2.5 rounded-lg text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow">
+
+<i class="fa-solid fa-paper-plane"></i> Posti Sasa
+
+</button>
+
+`;
+
+
+
+if (state === 'ready_to_submit') {
+
+statusPill = `<span class="absolute top-2 left-2 bg-emerald-950/95 text-green-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded border border-green-400/50"><i class="fa-solid fa-check-double mr-1"></i>Imeshapostiwa • Bado Kusubmit</span>`;
+
+statusNote = `<div class="text-xs sm:text-sm text-amber-200">Tangazo lipo tayari: <b class="text-green-400">+${item.payout.toLocaleString()} TZS</b></div>`;
+
+actionBtn = `
+
+<button type="button" onclick="submitPostedProduct(${item.id})" class="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:brightness-105 text-white font-extrabold py-2.5 rounded-lg text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-md">
+
+<i class="fa-solid fa-circle-check"></i> Lead to Submit →
+
+</button>
+
+`;
+
+} else if (state === 'submitting') {
+
+statusPill = `<span class="absolute top-2 left-2 bg-amber-950/95 text-amber-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded border border-amber-400/60"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Inasubmit...</span>`;
+
+statusNote = `<div class="text-xs sm:text-sm text-amber-300 font-semibold animate-pulse">Inasubmit tangazo lako ili uweze kulipwa...</div>`;
+
+actionBtn = `
+
+<button type="button" disabled class="w-full bg-amber-500/80 text-darkBg font-extrabold py-2.5 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-wait">
+
+<i class="fa-solid fa-spinner fa-spin"></i> Inasubmit Tangazo...
+
+</button>
+
+`;
+
+} else if (state === 'paid') {
+
+statusPill = `<span class="absolute top-2 left-2 bg-green-950/95 text-green-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded border border-green-400/50"><i class="fa-solid fa-circle-check mr-1"></i>Imelipwa</span>`;
+
+statusNote = `<div class="text-xs sm:text-sm text-green-400 font-bold">Imesubmitiwa • Umepokea +${item.payout.toLocaleString()} TZS</div>`;
+
+actionBtn = `
+
+<button type="button" onclick="resetAndSubmitProduct(${item.id})" class="w-full bg-[#231A12] hover:bg-cardHover text-accentGold border border-accentGold/50 font-bold py-2.5 rounded-lg text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+
+<i class="fa-solid fa-rotate-right"></i> Lead to Submit Tena →
+
+</button>
+
+`;
+
+}
+
+
+
+return `
+
+<div class="bg-[#18120B] border border-borderCol hover:border-accentGold rounded-xl overflow-hidden flex flex-col justify-between transition shadow-md">
+
+<div>
+
+<div class="h-36 w-full bg-cardHover overflow-hidden relative">
+
+<img src="${item.photo}" alt="${item.title}" class="w-full h-full object-cover">
+
+${statusPill}
+
+</div>
+
+<div class="p-4 space-y-1.5">
+
+<div class="text-sm font-bold text-white truncate">${item.title}</div>
+
+${statusNote}
+
+</div>
+
+</div>
+
+<div class="px-4 pb-4">
+
+${actionBtn}
+
+</div>
+
+</div>
+
+`;
+
+}).join('');
+
+}
+
+
+
+function submitPostedProduct(productId) {
+
+if (!isAccountActive) return;
+
+const product = marketplaceProducts.find(p => p.id === productId);
+
+if (!product) return;
+
+if (productStates[productId] === 'submitting') return;
+
+
+
+productStates[productId] = 'submitting';
+
+renderMarketplaceProducts();
+
+
+
+if (postVerifyTimers[productId]) {
+
+clearTimeout(postVerifyTimers[productId]);
+
+}
+
+
+
+postVerifyTimers[productId] = setTimeout(() => {
+
+productStates[productId] = 'paid';
+
+renderMarketplaceProducts();
+
+taskEarnings.post += product.payout;
+
+pushPaymentNotification(`Submit Tangazo la Bidhaa (${product.title})`, product.payout);
+
+delete postVerifyTimers[productId];
+
+}, 1400);
+
+}
+
+
+
+function resetAndSubmitProduct(productId) {
+
+submitPostedProduct(productId);
+
+}
+
+
+
+function postMarketplaceProduct(productId) {
+
+const product = marketplaceProducts.find(p => p.id === productId);
+
+
+
+if (isAccountActive) {
+
+if (!product) return;
+
+productStates[productId] = 'ready_to_submit';
+
+renderMarketplaceProducts();
+
+savePersistentState();
+
+return;
+
+}
+
+
+
+const prodLabel = product ? ` <b>${product.title}</b> (${product.payout.toLocaleString()} TZS)` : '';
+
+const plainMsg = `Akaunti yako bado haijawashwa — huwezi kuposti au kulipwa${prodLabel} hadi ufungue akaunti na kuverify.`;
+
+
+
+pushUnverifiedBellNotice("Akaunti Bado Haijawashwa", plainMsg);
+
+
+
+showTopMpesaBanner(
+
+plainMsg,
+
+{
+
+titleHtml: '<span class="text-red-400">●</span> SWAHILI DIGITAL • AKAUNTI BADO HAIJAWASHWA',
+
+showRegisterButton: true,
+
+isAccountAlert: true,
+
+durationMs: 6500
+
+}
+
+);
+
+}
+
+
+
+function dismissWelcomeNotification() {
+
+const box = document.getElementById('welcome-notification-box');
+
+if (box) box.classList.add('hidden');
+
+}
+
+
+
+function playChweeSound() {
+
+duckBackgroundVoiceDuringAlert(1400);
+
+try {
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+if (!AudioCtx) return;
+
+const ctx = new AudioCtx();
+
+const osc = ctx.createOscillator();
+
+const gain = ctx.createGain();
+
+osc.type = 'sine';
+
+osc.frequency.setValueAtTime(880, ctx.currentTime);
+
+osc.frequency.exponentialRampToValueAtTime(1480, ctx.currentTime + 0.14);
+
+gain.gain.setValueAtTime(0.08, ctx.currentTime);
+
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+
+osc.connect(gain);
+
+gain.connect(ctx.destination);
+
+osc.start();
+
+osc.stop(ctx.currentTime + 0.26);
+
+} catch (e) {}
+
+}
+
+
+
+function updateOnlineForeignersCounter() {
+
+const el = document.getElementById('foreigners-online-count');
+
+if (!el) return;
+
+const current = parseInt(el.innerText.replace(/,/g, ''), 10) || 1084;
+
+const delta = Math.floor(Math.random() * 11) - 5;
+
+const next = Math.min(1145, Math.max(1000, current + delta));
+
+el.innerText = next.toLocaleString();
+
+}
+
+setInterval(updateOnlineForeignersCounter, 3500);
+
+
+
+const recentWithdrawals = [
+
+{ text: "Amina ametoa hivi punde TSh 45,000", baseSec: 14 },
+
+{ text: "Kelvin ametoa hivi punde TSh 68,000", baseSec: 27 },
+
+{ text: "Neema ametoa hivi punde TSh 35,000", baseSec: 42 },
+
+{ text: "Baraka ametoa hivi punde TSh 92,000", baseSec: 69 },
+
+{ text: "Zainab ametoa hivi punde TSh 50,000", baseSec: 19 },
+
+{ text: "Mwanaahmed S. ametoa hivi punde TSh 48,000", baseSec: 84 }
+
+];
+
+let withdrawalToastIdx = 0;
+
+let activeWithdrawalSeconds = 14;
+
+let withdrawalTickInterval = null;
+
+
+
+function formatElapsedTime(totalSec) {
+
+if (totalSec < 60) return `${totalSec}s ago`;
+
+const mins = Math.floor(totalSec / 60);
+
+const secs = totalSec % 60;
+
+return `${mins}m ${secs}s ago`;
+
+}
+
+
+
+function cycleWithdrawalToast() {
+
+const toast = document.getElementById('live-withdrawal-toast');
+
+const textEl = document.getElementById('live-withdrawal-text');
+
+const timeEl = document.getElementById('live-withdrawal-time');
+
+if (!toast || !textEl || !timeEl) return;
+
+
+
+const item = recentWithdrawals[withdrawalToastIdx % recentWithdrawals.length];
+
+withdrawalToastIdx++;
+
+activeWithdrawalSeconds = item.baseSec;
+
+
+
+textEl.innerText = item.text;
+
+timeEl.innerText = formatElapsedTime(activeWithdrawalSeconds);
+
+
+
+toast.classList.remove('opacity-0');
+
+toast.classList.add('opacity-100');
+
+
+
+clearInterval(withdrawalTickInterval);
+
+withdrawalTickInterval = setInterval(() => {
+
+activeWithdrawalSeconds++;
+
+timeEl.innerText = formatElapsedTime(activeWithdrawalSeconds);
+
+}, 1000);
+
+
+
+setTimeout(() => {
+
+toast.classList.remove('opacity-100');
+
+toast.classList.add('opacity-0');
+
+}, 5500);
+
+}
+
+setTimeout(cycleWithdrawalToast, 1500);
+
+setInterval(cycleWithdrawalToast, 8500);
+
+
+
+const invitePhrases = [
+
+"Hey, are you online? Let's chat!",
+
+"Hi! Can you teach me Swahili now?",
+
+"Hello rafiki! Are you available to chat?",
+
+"Hey there! Looking for a Swahili tutor online."
+
+];
+
+let inviteIdx = 0;
+
+
+
+function triggerForeignerInvitePopup() {
+
+const onlineUsers = chatUsers.filter(u => u.status === 'online');
+
+if (onlineUsers.length === 0) return;
+
+const user = onlineUsers[inviteIdx % onlineUsers.length];
+
+const phrase = invitePhrases[inviteIdx % invitePhrases.length];
+
+inviteIdx++;
+
+currentInvitedUserId = user.id;
+
+
+
+const popup = document.getElementById('foreigner-invite-popup');
+
+const photoEl = document.getElementById('invite-popup-photo');
+
+const nameEl = document.getElementById('invite-popup-name');
+
+const msgEl = document.getElementById('invite-popup-msg');
+
+if (!popup || !photoEl || !nameEl || !msgEl) return;
+
+
+
+photoEl.src = user.photo;
+
+nameEl.innerText = `${user.name} ${user.flag}`;
+
+msgEl.innerText = phrase;
+
+
+
+playChweeSound();
+
+popup.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+
+popup.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+
+
+setTimeout(() => {
+
+popup.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+
+popup.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+}, 4800);
+
+}
+
+setTimeout(triggerForeignerInvitePopup, 3200);
+
+setInterval(triggerForeignerInvitePopup, 11000);
+
+
+
+function acceptForeignerInvite() {
+
+openForeignerChat(currentInvitedUserId);
+
+}
+
+
+
+const memberReviews = [
+
+{ name: "Baraka T. (Mwanza)", stars: "★★★★★", text: "Nikiwa nyumbani bila kazi nilikuwa na stress sana. Swahili Digital imekuwa mkombozi wangu. Kuchati na wazungu kwa Kiswahili ni rahisi mno na malipo ni ya uhakika kabisa." },
+
+{ name: "Amina M. (Dar es Salaam)", stars: "★★★★★", text: "Mfumo wa Swahili Digital ni rahisi sana. Nimechati na wageni na kutoa pesa yangu kupitia M-Pesa ndani ya dakika chache." },
+
+{ name: "Kelvin J. (Arusha)", stars: "★★★★☆", text: "Kufundisha Kiswahili kupitia chat kumenisaidia kupata kipato cha ziada kila siku nikiwa nyumbani." },
+
+{ name: "Neema K. (Mwanza)", stars: "★★★★★", text: "System yao iko automatic sana! Hakuna kucheleweshewa kwenye kutoa pesa. Nimeshaanza na malipo yanaingia moja kwa moja." },
+
+{ name: "Mwanaahmed S. (Zanzibar)", stars: "★★★★★", text: "Aisee mwanzo nilijua ni mzaha tu! Lakini nimeanza kuchati na Mzungu wa Canada na ndani ya masaa 2 nikalipwa TZS 48,000 kwa M-Pesa." },
+
+{ name: "Dorcas M. (Arusha)", stars: "★★★★☆", text: "Tasks za YouTube na TikTok ni fupi na zinaongeza salio haraka. Nashauri kila mtu ajiunge mapema." },
+
+{ name: "Juma H. (Dodoma)", stars: "★★★★★", text: "Nimefanikiwa kutoa TZS 63,000 baada ya kufundisha misamiati ya biashara kwa Lucas. Asante Swahili Digital!" },
+
+{ name: "Fatuma R. (Tanga)", stars: "★★★★★", text: "Kuchati na wageni kutoka nchi mbalimbali kumenifungulia fursa kubwa ya kipato mtandaoni." },
+
+{ name: "Emmanuel P. (Mbeya)", stars: "★★★★☆", text: "Nilijisajili na kulipia ada mara moja tu, sasa hivi naingiza kipato kupitia simu yangu kila siku." },
+
+{ name: "Zainab A. (Morogoro)", stars: "★★★★★", text: "Huduma kwa wateja ipo haraka na maelekezo yako wazi kabisa. Malipo yanatoka bila usumbufu." },
+
+{ name: "Dennis L. (Kilimanjaro)", stars: "★★★★☆", text: "Nilianza kwa kuchati na David kuhusu Mlima Kilimanjaro nikapata TZS 45,000 papo hapo." },
+
+{ name: "Rehema S. (Kigoma)", stars: "★★★★★", text: "Nimependa jinsi salio linavyoonekana kwa TZS na USD. Ni mfumo wa kisasa na wa kuaminika." },
+
+{ name: "Salum K. (Mtwara)", stars: "★★★☆☆", text: "Mwanzoni nilipata shida kidogo kwenye usajili lakini msaada wa WhatsApp ulinisaidia haraka na sasa napiga kazi." },
+
+{ name: "Gloria N. (Iringa)", stars: "★★★★★", text: "Spin Wheel na Trivia Quiz ni burudani tosha inayokuongezea pesa kwenye Main Balance kila wiki." },
+
+{ name: "Hassan B. (Shinyanga)", stars: "★★★★★", text: "Kama unatafuta kazi halali ya mtandaoni kwa kutumia simu yako, Swahili Digital ndiyo sehemu sahihi." }
+
+];
+
+let reviewIdx = 0;
+
+
+
+function cycleMemberReviews() {
+
+const nameEl = document.getElementById('review-member-name');
+
+const starsEl = document.getElementById('review-member-stars');
+
+const textEl = document.getElementById('review-member-text');
+
+if (!nameEl || !starsEl || !textEl) return;
+
+
+
+const rev = memberReviews[reviewIdx % memberReviews.length];
+
+reviewIdx++;
+
+nameEl.innerText = rev.name;
+
+starsEl.innerText = rev.stars;
+
+textEl.innerText = `"${rev.text}"`;
+
+}
+
+setInterval(cycleMemberReviews, 4500);
+
+
+
+const rateSequence = [
+
+{ chat: 95, post: 75, tasks: 45 },
+
+{ chat: 100, post: 77, tasks: 47 },
+
+{ chat: 90, post: 74, tasks: 44 },
+
+{ chat: 96, post: 78, tasks: 48 },
+
+{ chat: 99, post: 76, tasks: 46 },
+
+{ chat: 94, post: 73, tasks: 43 },
+
+{ chat: 92, post: 75, tasks: 45 }
+
+];
+
+let rateIdx = 0;
+
+
+
+function updatePayoutRateMeters() {
+
+const step = rateSequence[rateIdx % rateSequence.length];
+
+rateIdx++;
+
+
+
+const chatPct = document.getElementById('rate-pct-chat');
+
+const chatBar = document.getElementById('rate-bar-chat');
+
+const postPct = document.getElementById('rate-pct-post');
+
+const postBar = document.getElementById('rate-bar-post');
+
+const tasksPct = document.getElementById('rate-pct-tasks');
+
+const tasksBar = document.getElementById('rate-bar-tasks');
+
+
+
+if (chatPct && chatBar) {
+
+chatPct.innerText = `${step.chat}%`;
+
+chatBar.style.width = `${step.chat}%`;
+
+}
+
+if (postPct && postBar) {
+
+postPct.innerText = `${step.post}%`;
+
+postBar.style.width = `${step.post}%`;
+
+}
+
+if (tasksPct && tasksBar) {
+
+tasksPct.innerText = `${step.tasks}%`;
+
+tasksBar.style.width = `${step.tasks}%`;
+
+}
+
+}
+
+setInterval(updatePayoutRateMeters, 2200);
+
+
+
+function openInstallModal() {
+
+updateInstallModalStatus();
+
+const modal = document.getElementById('install-guide-modal');
+
+if (modal) modal.classList.remove('hidden');
+
+}
+
+
+
+function closeInstallModal() {
+
+const modal = document.getElementById('install-guide-modal');
+
+if (modal) modal.classList.add('hidden');
+
+}
+
+
+
+function updateLiveDateTime() {
+
+const dtEl = document.getElementById('live-datetime-display');
+
+if (!dtEl) return;
+
+const now = new Date();
+
+const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+
+dtEl.innerText = now.toLocaleDateString('sw-TZ', options);
+
+}
+
+setInterval(updateLiveDateTime, 1000);
+
+
+
+function openLoginModal() {
+
+const authContainer = document.getElementById('auth-container');
+
+const paymentPage = document.getElementById('payment-page');
+
+if (paymentPage) paymentPage.classList.add('hidden');
+
+if (authContainer) authContainer.classList.remove('hidden');
+
+switchAuthTab('login');
+
+}
+
+
+
+function openRegisterModal() {
+
+const authContainer = document.getElementById('auth-container');
+
+const paymentPage = document.getElementById('payment-page');
+
+if (paymentPage) paymentPage.classList.add('hidden');
+
+if (authContainer) authContainer.classList.remove('hidden');
+
+switchAuthTab('register');
+
+const errEl = document.getElementById('reg-username-error');
+
+if (errEl) errEl.classList.add('hidden');
+
+}
+
+
+
+function closeAuthModal() {
+
+const authContainer = document.getElementById('auth-container');
+
+if (authContainer) authContainer.classList.add('hidden');
+
+}
+
+
+
+function closePaymentPageToDashboard() {
+
+const paymentPage = document.getElementById('payment-page');
+
+if (paymentPage) paymentPage.classList.add('hidden');
+
+}
+
+
+
+const takenCommonUsernames = [
+
+"juma", "maria", "mariam", "karibu", "admin", "user", "hope",
+
+"amina", "john", "peter", "grace", "david", "sarah", "hassan",
+
+"ali", "fatuma", "neema", "kelvin", "baraka", "swahili"
+
+];
+
+
+
+function validateUsernameInput() {
+
+const input = document.getElementById('reg-user');
+
+const errEl = document.getElementById('reg-username-error');
+
+if (!input || !errEl) return true;
+
+
+
+const rawVal = input.value;
+
+const trimmedLower = rawVal.trim().toLowerCase();
+
+
+
+if (/\s/.test(rawVal)) {
+
+errEl.innerText = "Username isiruke nafasi (usitumie space).";
+
+errEl.classList.remove('hidden');
+
+input.classList.add('border-red-500');
+
+return false;
+
+}
+
+
+
+if (trimmedLower && takenCommonUsernames.includes(trimmedLower)) {
+
+errEl.innerText = "Username is already taken. Try another — make the name different.";
+
+errEl.classList.remove('hidden');
+
+input.classList.add('border-red-500');
+
+return false;
+
+}
+
+
+
+errEl.innerText = "";
+
+errEl.classList.add('hidden');
+
+input.classList.remove('border-red-500');
+
+return true;
+
+}
+
+
+
+function submitPaymentVerification() {
+
+const phoneInput = document.getElementById('payment-verify-phone');
+
+const phoneErrEl = document.getElementById('payment-phone-error');
+
+const statusBox = document.getElementById('payment-status-box');
+
+const statusText = document.getElementById('payment-status-text');
+
+
+
+const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+
+const digitsOnly = rawPhone.replace(/\D/g, '');
+
+
+
+const showPhoneError = (msg) => {
+
+if (statusBox) statusBox.classList.add('hidden');
+
+if (phoneInput) {
+
+phoneInput.classList.remove('border-borderCol');
+
+phoneInput.classList.add('border-red-500');
+
+phoneInput.focus();
+
+}
+
+if (phoneErrEl) {
+
+phoneErrEl.innerText = msg;
+
+phoneErrEl.classList.remove('hidden');
+
+}
+
+};
+
+
+
+const clearPhoneError = () => {
+
+if (phoneInput) {
+
+phoneInput.classList.remove('border-red-500');
+
+phoneInput.classList.add('border-borderCol');
+
+}
+
+if (phoneErrEl) {
+
+phoneErrEl.innerText = '';
+
+phoneErrEl.classList.add('hidden');
+
+}
+
+};
+
+
+
+if (!digitsOnly) {
+
+showPhoneError('Namba imeandikwa vibaya! Anza na kodi ya nchi 255 (mfano: 2557xxxxxxxx).');
+
+return;
+
+}
+
+
+
+if (!digitsOnly.startsWith('255')) {
+
+showPhoneError('Namba imekataliwa! Usianze na 07 — anza na kodi ya nchi 255 (mfano: 2557xxxxxxxx).');
+
+return;
+
+}
+
+
+
+if (!/^255\d{9}$/.test(digitsOnly)) {
+
+showPhoneError('Namba si sahihi! Anza na 255 ikifuatiwa na tarakimu 9 za simu (jumla tarakimu 12, mfano: 2557xxxxxxxx).');
+
+return;
+
+}
+
+
+
+clearPhoneError();
+
+if (phoneInput) phoneInput.value = digitsOnly;
+
+if (statusBox) statusBox.classList.remove('hidden');
+
+if (statusText) {
+
+statusText.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-amber-400"></i> Malipo ya namba <b>${digitsOnly}</b> kwenda <b class="text-accentGold">DIGITAL TECH (358796388)</b> yanashughulikiwa... Hali: <b class="text-amber-400">PENDING (Inasubiri uthibitisho)</b>`;
+
+}
+
+}
+
+
+
+function checkPaymentStatus() {
+
+const statusText = document.getElementById('payment-status-text');
+
+if (!statusText) return;
+
+
+
+statusText.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-accentGold"></i> Inakagua mfumo... Hali bado ni: <b class="text-amber-400">PENDING</b>. ⚠️ Hakikisha umetuma 15,000 TZS kwenda Lipa Namba 358796388 (DIGITAL TECH).`;
+
+setTimeout(() => {
+
+alert('Malipo yako yapo kwenye ukaguzi wa mfumo (Pending). Tafadhali subiri au bonyeza Login mara tu yatakapothibitishwa.');
+
+}, 800);
+
+}
+
+
+
+function updateBalanceDisplays() {
+
+const netFormatted = netIncome.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+const mainFormatted = availableBalance.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+const withdrawnFormatted = totalWithdrawn.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+
+
+const usdRate = 2600;
+
+const netUsd = (netIncome / usdRate).toFixed(2);
+
+const mainUsd = (availableBalance / usdRate).toFixed(2);
+
+
+
+const netEl = document.getElementById('net-income-val');
+
+const mainEl = document.getElementById('main-balance-val');
+
+const netUsdEl = document.getElementById('net-income-usd');
+
+const mainUsdEl = document.getElementById('main-balance-usd');
+
+const remEl = document.getElementById('card-remaining-val');
+
+const withEl = document.getElementById('card-withdrawn-val');
+
+const pageBalEl = document.getElementById('withdraw-page-balance');
+
+
+
+if (netEl) netEl.innerText = netFormatted;
+
+if (mainEl) mainEl.innerText = mainFormatted;
+
+if (netUsdEl) netUsdEl.innerText = `USD approx. $${netUsd}`;
+
+if (mainUsdEl) mainUsdEl.innerText = `USD approx. $${mainUsd}`;
+
+if (remEl) remEl.innerText = mainFormatted;
+
+if (withEl) withEl.innerText = withdrawnFormatted;
+
+if (pageBalEl) pageBalEl.innerText = mainFormatted + " TZS";
+
+
+
+for (let key in taskEarnings) {
+
+const el = document.getElementById(`task-earnings-${key}`);
+
+if (el) {
+
+el.innerText = taskEarnings[key].toLocaleString(undefined, {minimumFractionDigits: 2}) + " TZS";
+
+}
+
+}
+
+}
+
+
+
+function renderWithdrawHistory() {
+
+const list = document.getElementById('withdraw-history-list');
+
+if (!list) return;
+
+if (withdrawHistory.length === 0) {
+
+list.innerHTML = '<p class="py-2">Hakuna muamala wa kutoa pesa uliowahi kufanyika bado.</p>';
+
+return;
+
+}
+
+list.innerHTML = withdrawHistory.map(item => {
+
+if (!isAccountActive) {
+
+return `
+
+<div class="bg-[#18120B] border border-borderCol rounded-lg p-3.5 flex justify-between items-center">
+
+<div>
+
+<div class="font-bold text-white">${item.amount.toLocaleString(undefined, {minimumFractionDigits: 2})} TZS &bull; <span class="text-accentGold">${item.network}</span> (${item.sourceType})</div>
+
+<div class="text-xs text-white">${item.phone || 'Namba haijawekwa'} &bull; ${item.date}</div>
+
+</div>
+
+<span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">Pending</span>
+
+</div>
+
+`;
+
+}
+
+const isPending = item.status === 'Pending';
+
+const badgeClass = isPending
+
+? 'bg-amber-950/90 text-amber-300 border-amber-400/60'
+
+: 'bg-emerald-950/90 text-green-300 border-green-400/60';
+
+const iconHtml = isPending
+
+? `<i class="fa-solid fa-clock fa-spin mr-1"></i>Pending (${item.remainingSec ?? 10}s)`
+
+: '<i class="fa-solid fa-circle-check mr-1"></i>Verified • Approved';
+
+
+
+return `
+
+<div class="bg-[#18120B] border border-amber-600/35 rounded-lg p-3.5 flex justify-between items-center gap-3">
+
+<div>
+
+<div class="font-bold text-white">${item.amount.toLocaleString(undefined, {minimumFractionDigits: 2})} TZS &bull; <span class="text-accentGold">${item.network}</span> (${item.sourceType})</div>
+
+<div class="text-xs text-white">${item.phone || 'Namba haijawekwa'} &bull; ${item.date}</div>
+
+</div>
+
+<span class="px-2.5 py-1 rounded text-xs font-extrabold border shrink-0 ${badgeClass}">${iconHtml}</span>
+
+</div>
+
+`;
+
+}).join('');
+
+}
+
+
+
+const chatUsers = [
+
+{
+
+id: 1, name: "Emma W.", flag: "🇬🇧",
+
+photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.9", chatTime: "dakika 45", reward: 57700,
+
+topic: "Chakula na Mboga za Kiswahili",
+
+initialMessages: [
+
+{ sender: "partner", text: "Habari! Napenda kujifunza Kiswahili hasa kuhusu chakula na mboga za nyumbani." },
+
+{ sender: "partner", text: "Napenda chakula gani cha ndani na nawezaje kusema kwa Kiswahili nataka chakula fulani?" },
+
+{ sender: "partner", text: "Pia naomba unielekeze nikihitaji mboga fulani hivi na hivi nitasemaje." }
+
+],
+
+replies: [
+
+"Ukitaka kusema unahitaji chakula fulani kama wali, ugali au pilau unasema: 'Naomba chakula cha wali/ugali/pilau'.",
+
+"Kwa mboga kama mchicha, maharage, nyama au samaki unasema: 'Nahitaji mboga ya mchicha/maharage/nyama/samaki'.",
+
+"Chakula cha asubuhi ni kifungua kinywa, cha mchana ni chakula cha mchana, na cha jioni ni chakula cha jioni."
+
+],
+
+uniqueActiveReplies: [
+
+"Asante kwa kunifundisha Emma! Ninaanza kuelewa jinsi ya kutaja chakula cha wali au ugali pamoja na mboga ya mchicha na maharage.",
+
+"Nikienda sokoni asubuhi naomba nisaidie neno la kusema 'Mboga hii ni mbichi na safi' linasemwaje kwa Kiswahili fasaha?",
+
+"Kama nina allergy ya vyakula fulani au nataka chakula kisichokuwa na viungo vingi, nitasemaje kwa mhudumu?",
+
+"Nimeandika daftari: Kifungua kinywa = asubuhi, Chakula cha mchana = mchana, Chakula cha jioni = usiku. Je, nimepatia?",
+
+"Asante sana mwalimu! Leo nimejifunza mboga 5 za Kiswahili bila kuchanganya."
+
+]
+
+},
+
+{
+
+id: 2, name: "Alexandro G.", flag: "🇮🇹",
+
+photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.8", chatTime: "dakika 30", reward: 35880,
+
+topic: "Maagizo ya Chakula & Migahawa",
+
+initialMessages: [
+
+{ sender: "partner", text: "Ciao rafiki! Nipo mgahawani na nataka kuagiza chakula kwa Kiswahili." },
+
+{ sender: "partner", text: "Nifundishe jinsi ya kusema nataka chakula fulani na mboga ninayohitaji." }
+
+],
+
+replies: [
+
+"Mteja mgahawani anasema: 'Naomba chakula cha chipsi, wali au ugali na mboga ya kuku au nyama'.",
+
+"Ukitaka kuongeza mboga au mchuzi unasema: 'Tafadhali niongezee mboga ya maharage au mchuzi'.",
+
+"Ukitaka bili au malipo unasema: 'Naomba bili tafadhali, nitalipa sasa'."
+
+],
+
+uniqueActiveReplies: [
+
+"Grande! Nikiwa mgahawani naona meza tupu, nitasemaje 'Naomba meza ya watu wawili karibu na dirisha'?",
+
+"Ikiwa chakula kimepoa au nataka kipashwe moto kidogo, nitasemaje kwa heshima bila kumkwaza mhudumu?",
+
+"Nimependa sana neno 'Naomba bili tafadhali'. Kama nitalipa kwa simu au pesa taslimu nitasemaje?",
+
+"Huko Italia tunapenda pasta na samaki; kwa Kiswahili nikisema 'Samaki wa kuchoma na ndizi' inaeleweka vizuri?"
+
+]
+
+},
+
+{
+
+id: 3, name: "Lucas M.", flag: "🇫🇷",
+
+photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=90",
+
+status: "offline", rating: "4.7", chatTime: "dakika 45", reward: 63280,
+
+topic: "Biashara na Mazungumzo ya Kazi",
+
+initialMessages: [
+
+{ sender: "partner", text: "Bonjour! Ninafanya biashara ya usambazaji na nataka kuzungumza na wateja kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Kuuliza bei ya bidhaa unasema: 'Bidhaa hii inauzwa shilingi ngapi?' au 'Bei ya jumla ikoje?'.",
+
+"Kuuliza punguzo au makubaliano unasema: 'Unaweza kupunguza bei kidogo nikichukua nyingi?'."
+
+],
+
+uniqueActiveReplies: [
+
+"Merci! Kwenye mkataba au mazungumzo ya biashara, 'Makubaliano' na 'Bei ya jumla' yana maana gani halisi?",
+
+"Nikitaka kusema 'Tunaweza kufanya kazi pamoja kuanzia wiki ijayo', sentensi sahihi ya biashara ni ipi?",
+
+"Mteja akisema 'Nitalipa kesho asubuhi', nitasemaje 'Sawa, nakusubiri kesho asubuhi' kwa Kiswahili cha kibiashara?"
+
+]
+
+},
+
+{
+
+id: 4, name: "Sophia K.", flag: "🇩🇪",
+
+photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "5.0", chatTime: "dakika 35", reward: 48000,
+
+topic: "Sarufi na Nyakati za Kiswahili",
+
+initialMessages: [
+
+{ sender: "partner", text: "Hallo! Nataka kuelewa tofauti ya jana, leo na kesho katika sentensi za Kiswahili." }
+
+],
+
+replies: [
+
+"Wakati uliopita (jana) hutumia '-li-', mfano: 'Jana nilifanya kazi'.",
+
+"Wakati uliopo (leo) hutumia '-na-', na wakati ujao (kesho) hutumia '-ta-', mfano: 'Leo najifunza, kesho nitafanya'."
+
+],
+
+uniqueActiveReplies: [
+
+"Danke! Nikibadilisha kitenzi 'kusoma' kwa nyakati tatu: nilisoma, ninasoma, nitasoma — hicho ndicho kiini?",
+
+"Kwa nini viambishi -li-, -na-, na -ta- vinabadilika kulingana na muda badala ya kubadilisha neno la mwisho?",
+
+"Nisaidie kukamilisha sentensi hii: 'Jana tulifika mapema, leo tunaendelea, na kesho _____ darasani'."
+
+]
+
+},
+
+{
+
+id: 5, name: "Michael B.", flag: "🇺🇸",
+
+photo: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.9", chatTime: "dakika 45", reward: 52000,
+
+topic: "Utamaduni wa Pwani na Zanzibar",
+
+initialMessages: [
+
+{ sender: "partner", text: "Hi there! Napenda sana utamaduni wa Pwani na vyakula vya viungo kama biriani na urojo." }
+
+],
+
+replies: [
+
+"Vyakula vya pwani ni pamoja na biriani, pilau, wali wa nazi, samaki wa kupaka na urojo.",
+
+"Kwa heshima ya pwani unaweza kusema: 'Habari za leo, nashukuru kwa ukarimu wenu'."
+
+],
+
+uniqueActiveReplies: [
+
+"Awesome! Katika mitaa ya Stone Town na Pwani, ni maneno gani ya ukarimu hutumika sana wakati wa jioni?",
+
+"Tofauti kubwa kati ya pilau na biriani kwa mtazamo wa mpishi wa Pwani ikoje kwa Kiswahili?",
+
+"Nikitaka kusema 'Nafurahia sana upepo wa bahari na ukarimu wenu', nitasemaje kwa lafudhi safi?"
+
+]
+
+},
+
+{
+
+id: 6, name: "Elena R.", flag: "🇪🇸",
+
+photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=90",
+
+status: "offline", rating: "4.6", chatTime: "dakika 35", reward: 39000,
+
+topic: "Methali na Misemo ya Hekima",
+
+initialMessages: [
+
+{ sender: "partner", text: "Hola! Ningependa kujifunza methali fupi za Kiswahili na maana yake." }
+
+],
+
+replies: [
+
+"'Haraka haraka haina baraka' humaanisha kufanya mambo kwa pupa huleta makosa.",
+
+"'Mvumilivu hula mbivu' humaanisha subira na uvumilivu huzaa matunda mema."
+
+],
+
+uniqueActiveReplies: [
+
+"¡Qué bonito! Methali gani nyingine fupi inafaa kumwambia mtu anayekata tamaa mapema?",
+
+"Unapotumia methali kwenye mazungumzo ya kawaida, je, inapaswa kuja mwisho wa sentensi au mwanzoni?"
+
+]
+
+},
+
+{
+
+id: 7, name: "David L.", flag: "🇨🇦",
+
+photo: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.8", chatTime: "dakika 45", reward: 45000,
+
+topic: "Utalii, Wanyama wa Mbugani & Chakula Njiani",
+
+initialMessages: [
+
+{ sender: "partner", text: "Hello! Ninajiandaa kwenda safari ya utalii na nataka kujifunza mada mbalimbali za Kiswahili: majina ya wanyama pori (simba, tembo, twiga, chui, kiboko), vyakula na mboga njiani, pamoja na salamu za safari." },
+
+{ sender: "partner", text: "Unaweza kunielekeza unachotaka nifundishe leo — je, tuanze na wanyama pori, vyakula na mboga, au mazungumzo ya kila siku?" }
+
+],
+
+replies: [
+
+"Kwenye wanyama pori: Simba (Lion), Tembo (Elephant), Twiga (Giraffe), Chui (Leopard), Nyati (Buffalo), Kiboko (Hippo). Ukitaka kuwaona unasema: 'Tunataka kuwaona simba na tembo'.",
+
+"Kwenye vyakula na mboga njiani: Ukisema 'Naomba chakula cha wali au ugali na mboga ya nyama/maharage/mchicha', wenyeji watakuelewa vizuri sana.",
+
+"Kwenye salamu na njia: 'Habari za asubuhi, tunakwenda mbugani, njia iko sawa?' — ni sentensi nzuri na ya heshima."
+
+],
+
+uniqueActiveReplies: [
+
+"Nimeelewa vizuri sana David! Tukianza na wanyama pori: Simba = Lion, Tembo = Elephant, Twiga = Giraffe, Chui = Leopard. Nikitaka kusema 'Tunaona wanyama wengi leo' nitasemaje?",
+
+"Kwa upande wa vyakula na mboga njiani: Nikifika kituo cha chakula na kutaka wali, ugali, au mboga ya nyama/mchicha, sentensi rahisi ni: 'Naomba chakula cha wali/ugali na mboga ya nyama/mchicha'.",
+
+"Ikiwa nataka kujifunza mada nyingine kama muda, bei ya vitu, au dawa/afya, naweza kukuuliza moja kwa hatua hapa na utanielekeza hatua kwa hatua.",
+
+"Asante kwa kunifundisha mada hizi zote kwa uwazi. Safari yetu ya kujifunza Kiswahili inaenda vizuri sana!"
+
+]
+
+},
+
+{
+
+id: 8, name: "Chloe D.", flag: "🇦🇺",
+
+photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.7", chatTime: "dakika 30", reward: 42000,
+
+topic: "Salamu za Kila Siku na Heshima",
+
+initialMessages: [
+
+{ sender: "partner", text: "G'day! Nataka kujifunza salamu za asubuhi, mchana na jioni kwa heshima." }
+
+],
+
+replies: [
+
+"Asubuhi unasema 'Habari za asubuhi', mchana 'Habari za mchana', na jioni 'Habari za jioni'.",
+
+"Kwa wakubwa au watu wa heshima unaweza kutumia 'Shikamoo' na wao hujibu 'Marahaba'."
+
+],
+
+uniqueActiveReplies: [
+
+"G'day! Mtu akiniambia 'Shikamoo', jibu sahihi la heshima ni 'Marahaba' — je, ninaweza kuongeza 'Habari za leo'?",
+
+"Nikitaka kumwuliza rafiki 'Umeamkaje leo asubuhi?', neno 'Umeamkaje' linamaanisha nini?"
+
+]
+
+},
+
+{
+
+id: 9, name: "Liam H.", flag: "🇳🇿",
+
+photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&auto=format&fit=crop&q=90",
+
+status: "offline", rating: "4.5", chatTime: "dakika 35", reward: 38000,
+
+topic: "Muziki, Bongo Flava na Burudani",
+
+initialMessages: [
+
+{ sender: "partner", text: "Kia ora! Napenda muziki wa Bongo Flava na nataka kuelewa mashairi ya Kiswahili." }
+
+],
+
+replies: [
+
+"Mashairi mengi ya Bongo Flava huzungumzia mapenzi, maisha ya kila siku, bidii na matumaini.",
+
+"Maneno kama 'moyo', 'upendo', 'ndoto' na 'safari' hutumika mara kwa mara kwenye nyimbo."
+
+],
+
+uniqueActiveReplies: [
+
+"Kia ora! Katika nyimbo za Kiswahili, neno 'bidii' na 'ndoto' hutumika kuelezea nini?",
+
+"Nisaidie kutafsiri sentensi hii ya muziki: 'Moyo wangu una imani na safari yetu'."
+
+]
+
+},
+
+{
+
+id: 10, name: "Amelie P.", flag: "🇧🇪",
+
+photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.9", chatTime: "dakika 45", reward: 49000,
+
+topic: "Masoko, Bei na Mazungumzo",
+
+initialMessages: [
+
+{ sender: "partner", text: "Bonjour! Ninapenda kutembelea masoko ya ndani na kujua jinsi ya kuuliza bei kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Sokoni kuuliza bei unasema: 'Hii inauzwa shilingi ngapi?' au 'Bei yake ni kiasi gani?'.",
+
+"Kuomba kupunguziwa unasema: 'Tafadhali nipunguzie kidogo bei iwe nzuri'."
+
+],
+
+uniqueActiveReplies: [
+
+"Bonjour! Muuzaji akisema 'Bei ya mwisho ni elfu kumi', nitasemaje 'Sawa, naomba nichukue mbili'?",
+
+"Nikitaka kuuliza kama bidhaa ina dhamana au ubora mzuri sokoni, nitasemaje kwa Kiswahili?"
+
+]
+
+},
+
+{
+
+id: 11, name: "Noah V.", flag: "🇳🇱",
+
+photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.8", chatTime: "dakika 35", reward: 46000,
+
+topic: "Maelekezo ya Njia na Usafiri",
+
+initialMessages: [
+
+{ sender: "partner", text: "Hallo! Nataka kujua jinsi ya kuuliza njia ya kituo cha basi au hoteli kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Kuuliza njia unasema: 'Tafadhali, nawezaje kufika kituo cha basi au hoteli?'.",
+
+"Maelekezo ya upande ni kulia, kushoto, mbele, nyuma au moja kwa moja."
+
+],
+
+uniqueActiveReplies: [
+
+"Hallo! Mtu akiniambia 'Nenda moja kwa moja kisha kunja kulia', maana yake ni nini?",
+
+"Nikitaka kusema 'Tafadhali nisimamishe hapa karibu na duka', nitasemaje kwa dereva?"
+
+]
+
+},
+
+{
+
+id: 12, name: "Isabella C.", flag: "🇧🇷",
+
+photo: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&auto=format&fit=crop&q=90",
+
+status: "offline", rating: "4.7", chatTime: "dakika 30", reward: 41000,
+
+topic: "Vyakula, Matunda na Vinywaji",
+
+initialMessages: [
+
+{ sender: "partner", text: "Oi! Napenda matunda ya kitropiki kama maembe, nanasi na parachichi, na nataka kujua jinsi ya kuyaomba." }
+
+],
+
+replies: [
+
+"Kuomba matunda unasema: 'Naomba maembe, nanasi au parachichi tafadhali'.",
+
+"Kwa vinywaji unasema: 'Naomba maji baridi, chai ya tangawizi au juisi ya matunda'."
+
+],
+
+uniqueActiveReplies: [
+
+"Oi! Kwa Kiswahili kimoja ni 'embe' na mengi ni 'maembe' — je, nanasi na parachichi hubadilika hivyo hivyo?",
+
+"Nikitaka juisi safi isiyokuwa na barafu nyingi, nitasemaje kwa muuzaji?"
+
+]
+
+},
+
+{
+
+id: 13, name: "Oliver S.", flag: "🇸🇪",
+
+photo: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.8", chatTime: "dakika 35", reward: 44000,
+
+topic: "Teknolojia na Mawasiliano",
+
+initialMessages: [
+
+{ sender: "partner", text: "Hej! Ninafanya kazi za mtandaoni na nataka kujifunza maneno ya teknolojia kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Maneno ya kawaida ni simu, tarakilishi, mtandao, ujumbe, picha na sauti.",
+
+"Unasema: 'Nitumie ujumbe kwenye simu' au 'Mtandao wangu una kasi nzuri'."
+
+],
+
+uniqueActiveReplies: [
+
+"Hej! Nikitaka kusema 'Betri ya simu yangu iko chini, nitakuandikia baadaye', sentensi hiyo ikoje kwa Kiswahili?",
+
+"Maneno 'kifurushi cha intaneti' na 'uwasilishaji' hutumika vipi kwenye mawasiliano ya kila siku?"
+
+]
+
+},
+
+{
+
+id: 14, name: "Mia T.", flag: "🇯🇵",
+
+photo: "https://images.unsplash.com/photo-1517365830460-955ce3ccd263?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "5.0", chatTime: "dakika 45", reward: 53000,
+
+topic: "Urafiki, Familia na Majina",
+
+initialMessages: [
+
+{ sender: "partner", text: "Konnichiwa! Nataka kujua jinsi ya kujitambulisha na kuuliza jina la rafiki kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Kujitambulisha unasema: 'Habari, jina langu ni Mia. Wewe unaitwa nani?'.",
+
+"Wanafamilia ni mama, baba, kaka, dada, bibi na babu."
+
+],
+
+uniqueActiveReplies: [
+
+"Konnichiwa! Nikitaka kusema 'Huyu ni kaka yangu na huyu ni dada yangu', sentensi hiyo iko sawa?",
+
+"Nisaidie kusema 'Nimefurahi sana kukufahamu rafiki yangu' kwa Kiswahili rahisi."
+
+]
+
+},
+
+{
+
+id: 15, name: "Ethan R.", flag: "🇿🇦",
+
+photo: "https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=400&auto=format&fit=crop&q=90",
+
+status: "offline", rating: "4.6", chatTime: "dakika 30", reward: 37000,
+
+topic: "Michezo na Mpira wa Miguu",
+
+initialMessages: [
+
+{ sender: "partner", text: "Sawubona! Napenda mpira wa miguu na nataka kujifunza maneno ya michezo kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Kwenye mpira wa miguu kuna mchezaji, kocha, uwanja, bao/goli, refa na ushindi.",
+
+"Kushangilia unasema: 'Goli nzuri sana!' au 'Hongera kwa ushindi wa leo'."
+
+],
+
+uniqueActiveReplies: [
+
+"Sawubona! Nikitaka kusema 'Mechi itaanza saa kumi jioni uwanjani', nitasemaje?",
+
+"Maneno 'sare', 'penati' na 'shabiki' yana maana gani kwenye mpira wa miguu?"
+
+]
+
+},
+
+{
+
+id: 16, name: "Hannah W.", flag: "🇮🇪",
+
+photo: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.8", chatTime: "dakika 35", reward: 47000,
+
+topic: "Hali ya Hewa na Majira ya Mwaka",
+
+initialMessages: [
+
+{ sender: "partner", text: "Dia dhuit! Nataka kujua jinsi ya kueleza hali ya hewa kama jua, mvua au baridi kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Hali ya hewa huelezwa kama jua kali, mvua inanyesha, upepo unavuma au baridi.",
+
+"Kwa mfano unasema: 'Leo kuna joto la kiasi' au 'Mvua inanyesha taratibu'."
+
+],
+
+uniqueActiveReplies: [
+
+"Dia dhuit! Nikitaka kusema 'Chukua mwavuli kwa sababu mvua inaweza kunyesha', nitasemaje?",
+
+"Tofauti kati ya 'baridi' na 'upepo mkali' katika maelezo ya hali ya hewa ni ipi?"
+
+]
+
+},
+
+{
+
+id: 17, name: "Gabriel N.", flag: "🇵🇹",
+
+photo: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.7", chatTime: "dakika 30", reward: 43000,
+
+topic: "Muda, Saa na Siku za Wiki",
+
+initialMessages: [
+
+{ sender: "partner", text: "Olá! Nataka kujua jinsi ya kuuliza ni saa ngapi na siku za wiki kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Kuuliza muda unasema: 'Tafadhali, sasa ni saa ngapi?' na kujibu 'Ni saa nne kamili'.",
+
+"Siku za wiki ni Jumatatu, Jumanne, Jumatano, Alhamisi, Ijumaa, Jumamosi na Jumapili."
+
+],
+
+uniqueActiveReplies: [
+
+"Olá! Katika utamaduni wa Kiswahili, 'saa moja asubuhi' inalingana na saa ngapi ya kawaida?",
+
+"Nikitaka kusema 'Tukutane siku ya Ijumaa saa tatu asubuhi', sentensi hiyo ikoje?"
+
+]
+
+},
+
+{
+
+id: 18, name: "Zoe K.", flag: "🇨🇭",
+
+photo: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=400&auto=format&fit=crop&q=90",
+
+status: "offline", rating: "4.9", chatTime: "dakika 45", reward: 51000,
+
+topic: "Afya, Dawa na Huduma za Haraka",
+
+initialMessages: [
+
+{ sender: "partner", text: "Grüezi! Nataka kujua jinsi ya kusema nahitaji msaada au duka la dawa kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Kuomba msaada wa dharura unasema: 'Naomba msaada tafadhali' au 'Nahitaji hospitali iliyo karibu'.",
+
+"Kuulizia dawa unasema: 'Duka la dawa lipo wapi?' au 'Naomba dawa ya maumivu'."
+
+],
+
+uniqueActiveReplies: [
+
+"Grüezi! Nikitaka kusema 'Kichwa kinaniuma kidogo na nahitaji maji', nitasemaje kwa Kiswahili?",
+
+"Maneno 'daktari', 'mgonjwa' na 'matibabu' hutumika vipi kwenye mazungumzo ya afya?"
+
+]
+
+},
+
+{
+
+id: 19, name: "Daniel M.", flag: "🇰🇪",
+
+photo: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.9", chatTime: "dakika 35", reward: 49500,
+
+topic: "Kiswahili Sanifu na Misamiati",
+
+initialMessages: [
+
+{ sender: "partner", text: "Habari! Ninafanya mazoezi ya kuandika na kuzungumza Kiswahili fasaha kila siku." }
+
+],
+
+replies: [
+
+"Kiswahili sanifu huzingatia mpangilio sahihi wa ngeli, viambishi na matumizi sahihi ya maneno.",
+
+"Kusoma na kuandika kila siku husaidia kukuza msamiati na kujiamini."
+
+],
+
+uniqueActiveReplies: [
+
+"Asante Daniel! Nikitaka kuboresha uandishi wangu wa Kiswahili sanifu, ni jambo gani la kwanza nizingatie?",
+
+"Unaweza kunipa mfano wa sentensi fupi yenye msamiati mzuri wa kila siku?"
+
+]
+
+},
+
+{
+
+id: 20, name: "Grace A.", flag: "🇳🇬",
+
+photo: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&auto=format&fit=crop&q=90",
+
+status: "online", rating: "4.8", chatTime: "dakika 35", reward: 46500,
+
+topic: "Ujasiriamali na Kazi Mtandaoni",
+
+initialMessages: [
+
+{ sender: "partner", text: "Hello! Napenda kujifunza jinsi watu wanavyofanya biashara na kazi mtandaoni kwa Kiswahili." }
+
+],
+
+replies: [
+
+"Kazi mtandaoni huhitaji mawasiliano mazuri, muda wa kutosha na uaminifu kwa wateja.",
+
+"Kuanza hatua kwa hatua na kujifunza mbinu mpya husaidia kukuza kipato."
+
+],
+
+uniqueActiveReplies: [
+
+"Hello Grace! Kwenye kazi za mtandaoni, 'uaminifu' na 'kujibu haraka' husaidia vipi kujenga wateja?",
+
+"Nikitaka kusema 'Ninafurahia kujifunza ujuzi mpya mtandaoni kila siku', nitasemaje?"
+
+]
+
+}
+
+];
+
+
+
+let foreignerRotationOffset = 0;
+
+
+
+function getRotatedForeignersList() {
+
+const len = chatUsers.length;
+
+const shift = ((foreignerRotationOffset % len) + len) % len;
+
+return chatUsers.slice(shift).concat(chatUsers.slice(0, shift));
+
+}
+
+
+
+function getDurationOptionsForUser(user) {
+
+const baseMinutes = parseInt((user.chatTime || "").replace(/\D/g, ""), 10) || 35;
+
+const fullReward = user.reward || 45000;
+
+const tierMinutes = baseMinutes >= 40
+
+? [5, 20, 35, 45]
+
+: [5, 20, 35];
+
+
+
+return tierMinutes.map((mins, idx) => {
+
+const isLastTier = idx === tierMinutes.length - 1;
+
+const shareRatio = isLastTier ? 1 : (mins / (baseMinutes + 10));
+
+const rawAmount = Math.round((fullReward * shareRatio) / 500) * 500;
+
+const amount = Math.max(4500, Math.min(fullReward, rawAmount));
+
+return { minutes: mins, reward: amount };
+
+});
+
+}
+
+
+
+function openChatDurationPrompt(userId, fromDashboard = false) {
+
+const user = chatUsers.find(u => u.id === userId);
+
+if (!user) return;
+
+if (user.status !== 'online') {
+
+alert(`${user.name} yuko Offline kwa sasa. Tafadhali chagua aliye Online ili uanze kuchat.`);
+
+return;
+
+}
+
+
+
+pendingDurationUserId = user.id;
+
+if (fromDashboard) {
+
+switchTab('chat');
+
+}
+
+
+
+const modal = document.getElementById('chat-duration-modal');
+
+const photoEl = document.getElementById('duration-modal-photo');
+
+const titleEl = document.getElementById('duration-modal-title');
+
+const subEl = document.getElementById('duration-modal-subtitle');
+
+const optsContainer = document.getElementById('chat-duration-options');
+
+
+
+if (photoEl) photoEl.src = user.photo;
+
+if (titleEl) titleEl.innerText = `Chagua Muda • ${user.name} ${user.flag}`;
+
+if (subEl) subEl.innerText = `Mada: ${user.topic}`;
+
+
+
+const options = getDurationOptionsForUser(user);
+
+if (optsContainer) {
+
+optsContainer.innerHTML = options.map(opt => `
+
+<button type="button" onclick="confirmChatDurationAndStart(${user.id}, ${opt.minutes}, ${opt.reward})" class="w-full bg-[#18120B] hover:bg-cardHover border border-borderCol hover:border-accentGold rounded-xl px-4 py-3 flex items-center justify-between gap-3 transition text-left shadow">
+
+<div class="flex items-center gap-2.5">
+
+<span class="w-8 h-8 rounded-lg bg-accentGold/15 border border-accentGold/40 flex items-center justify-center text-accentGold text-xs font-extrabold">
+
+<i class="fa-regular fa-clock"></i>
+
+</span>
+
+<div>
+
+<div class="text-xs sm:text-sm font-extrabold text-white">Dakika ${opt.minutes}</div>
+
+<div class="text-[11px] text-gray-400">Sehemu ya malipo ya muda huu</div>
+
+</div>
+
+</div>
+
+<div class="text-right">
+
+<div class="text-xs sm:text-sm font-extrabold text-green-400">TZS ${opt.reward.toLocaleString()}</div>
+
+<div class="text-[11px] text-accentGold font-bold">Anza →</div>
+
+</div>
+
+</button>
+
+`).join('');
+
+}
+
+
+
+if (modal) modal.classList.remove('hidden');
+
+}
+
+
+
+function closeChatDurationModal() {
+
+const modal = document.getElementById('chat-duration-modal');
+
+if (modal) modal.classList.add('hidden');
+
+pendingDurationUserId = null;
+
+}
+
+
+
+function confirmChatDurationAndStart(userId, minutes, splitReward) {
+
+selectedChatDurationMin = minutes;
+
+selectedChatSplitReward = splitReward;
+
+closeChatDurationModal();
+
+openChat(userId);
+
+}
+
+
+
+function buildForeignerCard(user, fromDashboard = false) {
+
+const isOnline = user.status === 'online';
+
+const statusDot = isOnline
+
+? '<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-green-500 border-2 border-cardBg online-dot-pulse"></span>'
+
+: '<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-gray-500 border-2 border-cardBg"></span>';
+
+const statusBadge = isOnline
+
+? '<span class="inline-flex items-center gap-1.5 text-xs text-green-400 font-semibold"><span class="w-2 h-2 rounded-full bg-green-400 online-dot-pulse"></span>online</span>'
+
+: '<span class="inline-flex items-center gap-1 text-xs text-white font-medium">offline</span>';
+
+const clickAction = isOnline
+
+? `openChatDurationPrompt(${user.id}, ${fromDashboard})`
+
+: `alert('${user.name} yuko Offline kwa sasa. Tafadhali chagua aliye Online ili uanze kuchat.')`;
+
+
+
+const usdRate = 2600;
+
+const usdAmount = (user.reward / usdRate).toFixed(2);
+
+const tzsFormatted = user.reward.toLocaleString();
+
+
+
+return `
+
+<div onclick="${clickAction}" class="bg-[#18120B] border border-borderCol hover:border-accentGold hover:bg-cardHover/50 rounded-2xl p-4 cursor-pointer transition-all space-y-3 shadow-md">
+
+<div class="flex items-center gap-3.5">
+
+<div class="relative shrink-0">
+
+<img src="${user.photo}" alt="${user.name}" class="w-14 h-14 rounded-full object-cover border-2 border-accentGold/50 shadow-md">
+
+${statusDot}
+
+</div>
+
+<div class="flex-1 min-w-0">
+
+<div class="flex items-center justify-between gap-2">
+
+<h4 class="text-base font-bold text-white flex items-center gap-1.5 truncate">${user.name} <span class="text-base">${user.flag}</span></h4>
+
+${statusBadge}
+
+</div>
+
+<div class="flex items-center gap-2 text-xs text-amber-300 mt-0.5">
+
+<span>⭐ ${user.rating}</span>
+
+<span class="text-gray-500">•</span>
+
+<span class="text-white">CHAT TIME: <b class="text-white">${user.chatTime}</b></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="text-xs sm:text-sm text-white truncate bg-cardBg/80 px-3 py-2 rounded-lg border border-borderCol/70">
+
+<span class="text-accentGold font-semibold">WANTS:</span> ${user.topic} ${user.flag}
+
+</div>
+
+<div class="flex items-center justify-between gap-3 pt-1">
+
+<button type="button" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition">
+
+<i class="fa-solid fa-comment-dots"></i> START CHAT
+
+</button>
+
+<div class="text-right shrink-0">
+
+<div class="bg-accentOrange text-white font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-lg shadow">
+
+TZS ${tzsFormatted}
+
+</div>
+
+<div class="text-[11px] text-white font-mono mt-0.5">Earn USD ${usdAmount}</div>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+
+function renderDashboardForeigners() {
+
+const grid = document.getElementById('dashboard-foreigners-grid');
+
+if (!grid) return;
+
+const rotated = getRotatedForeignersList();
+
+grid.innerHTML = rotated.slice(0, 7).map(user => buildForeignerCard(user, true)).join('');
+
+}
+
+
+
+function openForeignerChat(userId) {
+
+openChatDurationPrompt(userId, true);
+
+}
+
+
+
+function renderChatUsers() {
+
+const grid = document.getElementById('chat-users-grid');
+
+if (!grid) return;
+
+const rotated = getRotatedForeignersList();
+
+grid.innerHTML = rotated.map(user => buildForeignerCard(user, false)).join('');
+
+}
+
+
+
+setInterval(() => {
+
+const candidateA = chatUsers[Math.floor(Math.random() * chatUsers.length)];
+
+const candidateB = chatUsers[Math.floor(Math.random() * chatUsers.length)];
+
+if (candidateA && (!currentActiveUser || candidateA.id !== currentActiveUser.id)) {
+
+candidateA.status = candidateA.status === 'online' ? 'offline' : 'online';
+
+}
+
+if (candidateB && candidateB.id !== candidateA?.id && (!currentActiveUser || candidateB.id !== currentActiveUser.id)) {
+
+candidateB.status = candidateB.status === 'online' ? 'offline' : 'online';
+
+}
+
+foreignerRotationOffset = (foreignerRotationOffset + 1) % chatUsers.length;
+
+renderDashboardForeigners();
+
+renderChatUsers();
+
+}, 6500);
+
+
+
+function applyRestoredActiveUiIfNeeded() {
+
+if (!isAccountActive) return;
+
+const cleanName = loggedInUsername || "Swahili Digital";
+
+splashTitleText = `Welcome ${cleanName}`;
+
+
+
+const welcomeName = document.getElementById('user-welcome-name');
+
+const welcomeCheck = document.getElementById('user-verified-check');
+
+const activePill = document.getElementById('dashboard-active-status-pill');
+
+const welcomeCard = document.getElementById('welcome-card-container');
+
+const funCtaWrapper = document.getElementById('fun-account-cta-wrapper');
+
+const dashLogoutBtn = document.getElementById('dashboard-logout-btn');
+
+const sidebarLogoutBox = document.getElementById('sidebar-logout-box');
+
+const notifVerifiedPill = document.getElementById('notif-verified-pill');
+
+const noticeMainText = document.getElementById('welcome-notice-main-text');
+
+const noticeWarningText = document.getElementById('welcome-notice-warning-text');
+
+const bottomRegBox = document.getElementById('bottom-register-cta-box');
+
+
+
+if (welcomeName) welcomeName.innerText = `Welcome ${cleanName}`;
+
+if (welcomeCheck) welcomeCheck.classList.remove('hidden');
+
+if (activePill) {
+
+activePill.classList.remove('hidden');
+
+activePill.classList.add('inline-flex');
+
+}
+
+if (welcomeCard) {
+
+welcomeCard.classList.remove('border-green-600/40');
+
+welcomeCard.classList.add('border-green-500/50');
+
+}
+
+if (funCtaWrapper) funCtaWrapper.classList.add('hidden');
+
+if (dashLogoutBtn) {
+
+dashLogoutBtn.classList.remove('hidden');
+
+dashLogoutBtn.classList.add('inline-flex');
+
+}
+
+if (sidebarLogoutBox) sidebarLogoutBox.classList.remove('hidden');
+
+if (notifVerifiedPill) {
+
+notifVerifiedPill.classList.remove('hidden');
+
+notifVerifiedPill.classList.add('inline-flex');
+
+}
+
+if (noticeMainText) {
+
+noticeMainText.innerHTML = `Akaunti ya <b class="text-accentGold">${cleanName}</b> ipo <b class="text-green-400">ACTIVE</b> moja kwa moja HAKIKISHA UNA WASILIANA NA CUSTOMER CARE KUVERIFY ACCOUNT YAKO. (Bonasi yako ya <b>20,000.00 TZS</b> imewekwa kwenye Net Income na Main Balance). Unaweza kuchati na wageni, kusubmit bidhaa, kukamilisha kazi, na kutoa salio lako wakati wowote. HAPPY MONEY DAY 🎉.`;
+
+}
+
+if (noticeWarningText) noticeWarningText.classList.add('hidden');
+
+if (bottomRegBox) bottomRegBox.classList.add('hidden');
+
+
+
+const headerActiveBadge = document.getElementById('header-active-badge');
+
+const sidebarBrandTitle = document.getElementById('sidebar-brand-title');
+
+const sidebarBrandSub = document.getElementById('sidebar-brand-sub');
+
+const sidebarStatusBox = document.getElementById('sidebar-status-box');
+
+const sidebarStatusBadge = document.getElementById('sidebar-status-badge');
+
+const sidebarFooterAuth = document.getElementById('sidebar-footer-auth');
+
+
+
+if (headerActiveBadge) {
+
+headerActiveBadge.classList.remove('hidden');
+
+headerActiveBadge.classList.add('inline-flex');
+
+}
+
+if (sidebarBrandTitle) sidebarBrandTitle.innerText = "SWAHILI DIGITAL";
+
+if (sidebarBrandSub) {
+
+sidebarBrandSub.innerText = "ACTIVE";
+
+sidebarBrandSub.classList.remove('text-white');
+
+sidebarBrandSub.classList.add('text-green-400');
+
+}
+
+if (sidebarStatusBox) {
+
+sidebarStatusBox.classList.remove('border-amber-600/40');
+
+sidebarStatusBox.classList.add('border-green-500/40');
+
+}
+
+if (sidebarStatusBadge) {
+
+sidebarStatusBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-extrabold bg-green-500/20 text-green-300 border border-green-400/40";
+
+sidebarStatusBadge.innerHTML = `<i class="fa-solid fa-circle-check text-green-400 text-[11px]"></i> ACTIVE`;
+
+}
+
+if (sidebarFooterAuth) sidebarFooterAuth.classList.add('hidden');
+
+
+
+['badge-net-status', 'badge-main-status', 'badge-third-status'].forEach(id => {
+
+const el = document.getElementById(id);
+
+if (el) el.innerText = "Verified";
+
+});
+
+const thirdTitle = document.getElementById('card-third-title');
+
+const thirdLine1 = document.getElementById('card-third-line1');
+
+const thirdLine2 = document.getElementById('card-third-line2');
+
+if (thirdTitle) thirdTitle.innerText = "ACCOUNT SUMMARY";
+
+if (thirdLine1) thirdLine1.innerText = "Verified Member • Ready";
+
+if (thirdLine2) {
+
+thirdLine2.innerText = "Status: Verified & Active";
+
+thirdLine2.classList.remove('text-white');
+
+thirdLine2.classList.add('text-green-300');
+
+}
+
+
+
+const mktGuide = document.getElementById('marketplace-guide-text');
+
+if (mktGuide) {
+
+mktGuide.innerHTML = `Akaunti yako iko <b>ACTIVE</b> na bidhaa hubadilika kila siku kwa mzunguko. Bidhaa zilizowekwa alama ya tayari zinasubiri <b>Lead to Submit</b> — gusa <b>Lead to Submit</b> ili kusubmit tangazo lako na kupokea malipo moja kwa moja kwenye <b>Notifications</b> ya juu.`;
+
+}
+
+
+
+const shareBtn = document.getElementById('share-referral-link');
+
+if (shareBtn) shareBtn.classList.remove('hidden');
+
+const chatSub = document.getElementById('chat-zone-subtitle');
+
+if (chatSub) chatSub.innerText = "Hali na orodha ya wageni zinabadilika kiotomatiki — gusa START CHAT kuchagua dakika na kuanza.";
+
+}
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+
+syncBackgroundVoiceButtons();
+
+registerServiceWorkerInline();
+
+loadPersistentState();
+
+buildDailyMarketplaceSet();
+
+applyRestoredActiveUiIfNeeded();
+
+runSplashTypewriter();
+
+updateBalanceDisplays();
+
+renderDashboardForeigners();
+
+renderMarketplaceProducts();
+
+renderChatUsers();
+
+updateBroadcastMessage();
+
+renderWithdrawHistory();
+
+renderAccountNotifications();
+
+updateNotificationBadge();
+
+updateLiveDateTime();
+
+updateOnlineForeignersCounter();
+
+updateInstallModalStatus();
+
+
+
+const audioEl = document.getElementById('background-voice-audio');
+
+if (audioEl) {
+
+audioEl.addEventListener('play', () => {
+
+isBackgroundVoicePlaying = true;
+
+syncBackgroundVoiceButtons();
+
+});
+
+audioEl.addEventListener('pause', () => {
+
+isBackgroundVoicePlaying = false;
+
+syncBackgroundVoiceButtons();
+
+});
+
+audioEl.addEventListener('ended', () => {
+
+isBackgroundVoicePlaying = false;
+
+syncBackgroundVoiceButtons();
+
+});
+
+}
+
+
+
+playWelcomeVoiceNow();
+
+document.addEventListener('pointerdown', () => {
+
+if (!voiceAutoPlayAttempted && !isBackgroundVoicePlaying) {
+
+voiceAutoPlayAttempted = true;
+
+playWelcomeVoiceNow();
+
+}
+
+}, { once: true });
+
+});
+
+
+
+let scheduleCycleOffset = 0;
+
+
+
+function getDayScheduleMessages(dayIndex) {
+
+if (dayIndex === 1) {
+
+return [
+
+{ text: "Ratiba ya leo Jumatatu: YouTube Video — tazama video za siku ili kupata malipo." },
+
+{ text: "Kazi ya Jumatatu (YouTube Video): Fungua YouTube Tasks na kamilisha video zako." }
+
+];
+
+}
+
+if (dayIndex === 2) {
+
+return [
+
+{ text: "Ratiba ya leo Jumanne: TikTok Video — tazama video na highlights za siku." },
+
+{ text: "Kazi ya Jumanne (TikTok Video): Kamilisha TikTok Tasks zako mapema." }
+
+];
+
+}
+
+if (dayIndex === 3) {
+
+return [
+
+{ text: "Ratiba ya leo Jumatano: Language Translate — tafsiri sentensi na kuchati na wageni." },
+
+{ text: "Kazi ya Jumatano (Language Translate): Fanya tafsiri ya siku na upate kipato." }
+
+];
+
+}
+
+if (dayIndex === 4) {
+
+return [
+
+{ text: "Ratiba ya leo Alhamisi: Trivia Quiz — jibu maswali ya leo na ujipatie zawadi." },
+
+{ text: "Kazi ya Alhamisi (Trivia Quiz): Ingia kwenye Trivia Quiz ujibu maswali ya siku." }
+
+];
+
+}
+
+if (dayIndex === 5) {
+
+return [
+
+{ text: "Ratiba ya leo Ijumaa: WhatsApp & Ads — weka Status na tazama matangazo ya leo." },
+
+{ text: "Kazi ya Ijumaa (WhatsApp & Ads): Weka Status zote na kamilisha matangazo." }
+
+];
+
+}
+
+return [
+
+{ text: "Ratiba ya Weekend (SAT & SUN): Spin & Withdraw — zungusha gurudumu na toa salio lako." },
+
+{ text: "Leo ni Weekend: Spin & Withdraw — jaribu Spin Wheel na kagua Withdraw Funds." }
+
+];
+
+}
+
+
+
+function updateBroadcastMessage() {
+
+const dayEl = document.getElementById('current-day-label');
+
+const textEl = document.getElementById('dynamic-schedule-text');
+
+const days = ["Jumapili", "Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi"];
+
+const dayIdx = new Date().getDay();
+
+const today = days[dayIdx];
+
+
+
+if (dayEl) dayEl.innerText = `Leo: ${today}`;
+
+
+
+const msgs = getDayScheduleMessages(dayIdx);
+
+const currentMsg = msgs[scheduleCycleOffset % msgs.length];
+
+scheduleCycleOffset++;
+
+
+
+if (textEl) textEl.innerText = currentMsg.text;
+
+}
+
+setInterval(updateBroadcastMessage, 5000);
+
+
+
+function startChatTimer() {
+
+clearInterval(chatTimerInterval);
+
+totalSessionSeconds = IN_CHAT_TIMER_SECONDS;
+
+timerSeconds = IN_CHAT_TIMER_SECONDS;
+
+rewardGiven = false;
+
+
+
+const timerDisplay = document.getElementById('chat-timer-display');
+
+const progressBar = document.getElementById('chat-timer-progress-bar');
+
+const pctLabel = document.getElementById('chat-timer-pct-label');
+
+
+
+const refreshTimerUi = () => {
+
+const mins = Math.floor(timerSeconds / 60);
+
+const secs = timerSeconds % 60;
+
+if (timerDisplay) {
+
+timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+}
+
+const pct = Math.max(0, Math.min(100, Math.round((timerSeconds / totalSessionSeconds) * 100)));
+
+if (progressBar) {
+
+progressBar.style.width = `${pct}%`;
+
+}
+
+if (pctLabel) {
+
+pctLabel.innerText = `${pct}%`;
+
+}
+
+};
+
+
+
+refreshTimerUi();
+
+
+
+chatTimerInterval = setInterval(() => {
+
+timerSeconds--;
+
+refreshTimerUi();
+
+
+
+if (timerSeconds <= 0) {
+
+clearInterval(chatTimerInterval);
+
+if (currentActiveUser && !rewardGiven) {
+
+rewardGiven = true;
+
+const payoutAmt = selectedChatSplitReward || currentActiveUser.reward;
+
+triggerChatRewardNotification(currentActiveUser, payoutAmt, selectedChatDurationMin);
+
+}
+
+}
+
+}, 1000);
+
+}
+
+
+
+function triggerChatRewardNotification(user, payoutAmount, minsChosen) {
+
+if (isAccountActive) {
+
+taskEarnings.chat += payoutAmount;
+
+pushPaymentNotification(`chat ya dakika ${minsChosen} na ${user.name} ${user.flag}`, payoutAmount);
+
+return;
+
+}
+
+
+
+const rewardFormatted = payoutAmount.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+const msg = `Akaunti yako bado haijawashwa (huja-activate) — fungua akaunti yako na kuverify ili kupokea salio la mazungumzo na ${user.name} (${rewardFormatted} TZS).`;
+
+
+
+pushUnverifiedBellNotice("Akaunti Bado Haijawashwa", msg);
+
+
+
+showTopMpesaBanner(
+
+msg,
+
+{
+
+titleHtml: '<span class="text-red-400">●</span> SWAHILI DIGITAL • AKAUNTI BADO HAIJAWASHWA',
+
+showRegisterButton: true,
+
+isAccountAlert: true,
+
+durationMs: 6500
+
+}
+
+);
+
+}
+
+
+
+function goToWithdrawFromChat(paidAmount) {
+
+const amtInput = document.getElementById('withdraw-input-amount');
+
+if (amtInput && paidAmount) {
+
+amtInput.value = Math.min(Math.floor(availableBalance), Math.floor(paidAmount));
+
+}
+
+switchTab('withdraw');
+
+}
+
+
+
+function openChat(userId) {
+
+const user = chatUsers.find(u => u.id === userId);
+
+if (!user) return;
+
+currentActiveUser = user;
+
+if (!selectedChatSplitReward) {
+
+const opts = getDurationOptionsForUser(user);
+
+selectedChatDurationMin = opts[0].minutes;
+
+selectedChatSplitReward = opts[0].reward;
+
+}
+
+replyIndexByUser[user.id] = 0;
+
+activeReplyIndexByUser[user.id] = 0;
+
+
+
+hidePageVeil();
+
+
+
+const box = document.getElementById('active-chat-box');
+
+box.classList.remove('hidden');
+
+box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+
+
+document.getElementById('chat-with-name').innerText = `Chat with ${user.name} ${user.flag}`;
+
+document.getElementById('active-chat-avatar').innerHTML = `<img src="${user.photo}" alt="${user.name}" class="w-full h-full object-cover rounded-full">`;
+
+document.getElementById('active-chat-status').innerText = user.status.toUpperCase();
+
+
+
+const msgContainer = document.getElementById('chat-messages');
+
+msgContainer.innerHTML = '';
+
+
+
+user.initialMessages.forEach(msg => {
+
+if(msg.sender === 'partner') {
+
+msgContainer.innerHTML += `<div class="p-3 bg-cardHover rounded-lg text-white max-w-[85%]"><b>${user.name}:</b> ${msg.text}</div>`;
+
+} else {
+
+msgContainer.innerHTML += `<div class="p-3 bg-accentGold/10 border border-accentGold/20 rounded-lg text-right text-accentGold ml-auto max-w-[85%]"><b>You:</b> ${msg.text}</div>`;
+
+}
+
+});
+
+msgContainer.scrollTop = msgContainer.scrollHeight;
+
+
+
+startChatTimer();
+
+}
+
+
+
+function closeChat() {
+
+clearInterval(chatTimerInterval);
+
+document.getElementById('active-chat-box').classList.add('hidden');
+
+hidePageVeil();
+
+currentActiveUser = null;
+
+selectedChatSplitReward = 0;
+
+}
+
+
+
+function detectAndBuildChatReply(user, userText) {
+
+const lower = (userText || "").trim().toLowerCase();
+
+const idx = activeReplyIndexByUser[user.id] || 0;
+
+const uniquePool = Array.isArray(user.uniqueActiveReplies) ? user.uniqueActiveReplies : [];
+
+const fallbackPool = Array.isArray(user.replies) ? user.replies : [];
+
+
+
+if (lower.includes("chakula") || lower.includes("kula") || lower.includes("mboga") || lower.includes("wali") || lower.includes("ugali") || lower.includes("pilau") || lower.includes("biriani") || lower.includes("urojo") || lower.includes("mchicha") || lower.includes("maharage") || lower.includes("nyama") || lower.includes("samaki") || lower.includes("tunda") || lower.includes("embe") || lower.includes("nanasi") || lower.includes("mgahawa")) {
+
+activeReplyIndexByUser[user.id] = idx + 1;
+
+return `Kwenye vyakula na mboga (${user.topic}): ${uniquePool[idx % Math.max(1, uniquePool.length)] || "Naomba chakula cha wali/ugali na mboga ya mchicha/maharage/nyama."}`;
+
+}
+
+
+
+if (lower.includes("mnyama") || lower.includes("wanyama") || lower.includes("simba") || lower.includes("tembo") || lower.includes("twiga") || lower.includes("chui") || lower.includes("nyati") || lower.includes("kiboko") || lower.includes("mbuga") || lower.includes("safari") || lower.includes("utalii") || lower.includes("njia")) {
+
+activeReplyIndexByUser[user.id] = idx + 1;
+
+return `Kwenye wanyama na safari: Simba (Lion), Tembo (Elephant), Twiga (Giraffe), Chui (Leopard), Nyati (Buffalo) na Kiboko (Hippo). Unaweza kusema 'Tunataka kuwaona simba na tembo mbugani'.`;
+
+}
+
+
+
+if (lower.includes("bei") || lower.includes("pesa") || lower.includes("lipa") || lower.includes("soko") || lower.includes("biashara") || lower.includes("punguz") || lower.includes("kazi") || lower.includes("mtandao")) {
+
+activeReplyIndexByUser[user.id] = idx + 1;
+
+return `Kwenye bei na biashara: Unauliza 'Hii inauzwa shilingi ngapi?' au 'Naomba punguzo kidogo tafadhali'. ${uniquePool[idx % Math.max(1, uniquePool.length)] || ""}`;
+
+}
+
+
+
+if (lower.includes("jana") || lower.includes("leo") || lower.includes("kesho") || lower.includes("saa") || lower.includes("siku") || lower.includes("muda") || lower.includes("sarufi") || lower.includes("wakati")) {
+
+activeReplyIndexByUser[user.id] = idx + 1;
+
+return `Kwenye muda na nyakati: Jana (-li-), Leo (-na-), Kesho (-ta-). ${uniquePool[idx % Math.max(1, uniquePool.length)] || "Sasa ni saa ngapi rafiki?"}`;
+
+}
+
+
+
+if (lower.includes("afya") || lower.includes("dawa") || lower.includes("hospitali") || lower.includes("msaada") || lower.includes("jina") || lower.includes("rafiki") || lower.includes("familia") || lower.includes("hali ya hewa") || lower.includes("mvua") || lower.includes("jua")) {
+
+activeReplyIndexByUser[user.id] = idx + 1;
+
+return `Kwenye maelezo ya ${user.topic}: ${uniquePool[idx % Math.max(1, uniquePool.length)] || "Nimeelewa vizuri rafiki, tuendelee."}`;
+
+}
+
+
+
+if (idx < uniquePool.length) {
+
+activeReplyIndexByUser[user.id] = idx + 1;
+
+return uniquePool[idx];
+
+}
+
+
+
+activeReplyIndexByUser[user.id] = idx + 1;
+
+const extraNum = idx - uniquePool.length + 1;
+
+const baseLine = fallbackPool[extraNum % Math.max(1, fallbackPool.length)] || `Tuendelee kujifunza ${user.topic}.`;
+
+return `Hatua ya ${extraNum} (${user.topic}): ${baseLine}`;
+
+}
+
+
+
+function sendChatMessage() {
+
+const input = document.getElementById('chat-input');
+
+if (!input.value.trim() || !currentActiveUser) return;
+
+
+
+const msgContainer = document.getElementById('chat-messages');
+
+const userText = input.value.trim();
+
+msgContainer.innerHTML += `<div class="p-3 bg-accentGold/10 border border-accentGold/20 rounded-lg text-right text-accentGold ml-auto max-w-[85%]"><b>You:</b> ${userText}</div>`;
+
+input.value = '';
+
+msgContainer.scrollTop = msgContainer.scrollHeight;
+
+
+
+const partner = currentActiveUser;
+
+const typingInd = document.getElementById('typing-indicator');
+
+document.getElementById('typing-name').innerText = partner.name;
+
+typingInd.classList.remove('hidden');
+
+
+
+const replyText = isAccountActive
+
+? detectAndBuildChatReply(partner, userText)
+
+: "Habari! Napenda kujifunza Kiswahili hasa kuhusu chakula na mboga za nyumbani.";
+
+
+
+setTimeout(() => {
+
+typingInd.classList.add('hidden');
+
+msgContainer.innerHTML += `<div class="p-3 bg-cardHover rounded-lg text-white max-w-[85%]"><b>${partner.name}:</b> ${replyText}</div>`;
+
+msgContainer.scrollTop = msgContainer.scrollHeight;
+
+}, 1200);
+
+}
+
+
+
+function handleChatKeyPress(e) {
+
+if (e.key === 'Enter') {
+
+sendChatMessage();
+
+}
+
+}
+
+
+
+function completeTask(taskKey, rewardAmount) {
+
+if (isAccountActive) {
+
+if (taskEarnings[taskKey] !== undefined) {
+
+taskEarnings[taskKey] += rewardAmount;
+
+}
+
+pushPaymentNotification(`kazi ya ${taskKey.toUpperCase()}`, rewardAmount);
+
+return;
+
+}
+
+
+
+const msg = `Akaunti yako bado haijawashwa — fungua akaunti yako na kuverify ili kupata access ya kazi ya ${taskKey.toUpperCase()} na kulipwa.`;
+
+pushUnverifiedBellNotice("Akaunti Bado Haijawashwa", msg);
+
+
+
+showTopMpesaBanner(
+
+msg,
+
+{
+
+titleHtml: '<span class="text-red-400">●</span> SWAHILI DIGITAL • AKAUNTI BADO HAIJAWASHWA',
+
+showRegisterButton: true,
+
+isAccountAlert: true,
+
+durationMs: 6500
+
+}
+
+);
+
+}
+
+
+
+function switchAuthTab(tab) {
+
+const loginForm = document.getElementById('login-form');
+
+const registerForm = document.getElementById('register-form');
+
+const headerSub = document.getElementById('auth-header-subtitle');
+
+const paymentPage = document.getElementById('payment-page');
+
+const authContainer = document.getElementById('auth-container');
+
+
+
+if (paymentPage) paymentPage.classList.add('hidden');
+
+if (authContainer) authContainer.classList.remove('hidden');
+
+
+
+if (loginForm && registerForm) {
+
+const isLogin = tab === 'login';
+
+loginForm.classList.toggle('hidden', !isLogin);
+
+registerForm.classList.toggle('hidden', isLogin);
+
+if (headerSub) {
+
+headerSub.innerText = isLogin ? 'Login (Ingia)' : 'Fungua Akaunti (Jisajili)';
+
+}
+
+}
+
+}
+
+
+
+function toggleRegisterButton() {
+
+const checkbox = document.getElementById('reg-privacy-check');
+
+const btn = document.getElementById('reg-submit-btn');
+
+if (checkbox && btn) {
+
+if (checkbox.checked) {
+
+btn.disabled = false;
+
+btn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+btn.classList.add('hover:bg-opacity-90');
+
+} else {
+
+btn.disabled = true;
+
+btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+btn.classList.remove('hover:bg-opacity-90');
+
+}
+
+}
+
+}
+
+
+
+function activateLoggedInDashboard(username) {
+
+const cleanName = username && username.trim() ? username.trim() : 'Swahili Digital';
+
+loggedInUsername = cleanName;
+
+isAccountActive = true;
+
+
+
+let bonusCreditedNow = false;
+
+if (availableBalance < 20000) {
+
+availableBalance += 20000;
+
+netIncome += 20000;
+
+bonusCreditedNow = true;
+
+}
+
+updateBalanceDisplays();
+
+
+
+for (let i = accountNotifications.length - 1; i >= 0; i--) {
+
+if (accountNotifications[i].type === "system_notice" || accountNotifications[i].type === "unverified_alert") {
+
+accountNotifications.splice(i, 1);
+
+}
+
+}
+
+unreadNotificationsCount = 0;
+
+if (bonusCreditedNow) {
+
+pushBonusBellNotification(cleanName, 20000);
+
+} else {
+
+updateNotificationBadge();
+
+renderAccountNotifications();
+
+savePersistentState();
+
+}
+
+
+
+applyRestoredActiveUiIfNeeded();
+
+renderMarketplaceProducts();
+
+renderWithdrawHistory();
+
+switchTab('dashboard');
+
+}
+
+
+
+function handleLogin(e) {
+
+e.preventDefault();
+
+const user = document.getElementById('login-user').value.trim() || 'Swahili Digital';
+
+const authContainer = document.getElementById('auth-container');
+
+const loadingScreen = document.getElementById('register-loading-screen');
+
+const loadingTitle = document.getElementById('loading-overlay-title');
+
+
+
+if (authContainer) authContainer.classList.add('hidden');
+
+if (loadingTitle) loadingTitle.innerText = 'Inarejesha kumbukumbu za akaunti yako...';
+
+if (loadingScreen) loadingScreen.classList.remove('hidden');
+
+
+
+setTimeout(() => {
+
+if (loadingScreen) loadingScreen.classList.add('hidden');
+
+if (loadingTitle) loadingTitle.innerText = 'Inaandaa akaunti yako...';
+
+activateLoggedInDashboard(user);
+
+showLoginCongratsCelebration(user);
+
+setTimeout(() => {
+
+showActiveBonusBanner(user);
+
+}, 900);
+
+}, 1500);
+
+}
+
+
+
+function handleRegister(e) {
+
+e.preventDefault();
+
+if (!validateUsernameInput()) {
+
+document.getElementById('reg-user')?.focus();
+
+return;
+
+}
+
+const privacyCheck = document.getElementById('reg-privacy-check');
+
+if (privacyCheck && !privacyCheck.checked) {
+
+alert('Tafadhali kubali Privacy Policy kwanza ili kuendelea.');
+
+return;
+
+}
+
+const pass = document.getElementById('reg-pass').value;
+
+const confirmPass = document.getElementById('reg-pass-confirm').value;
+
+if (pass !== confirmPass) {
+
+alert('Passwords do not match! Please verify your password.');
+
+return;
+
+}
+
+const user = document.getElementById('reg-user').value.trim() || 'Swahili Digital';
+
+loggedInUsername = user;
+
+const welcomeName = document.getElementById('user-welcome-name');
+
+if (welcomeName) welcomeName.innerText = `Welcome ${user}`;
+
+splashTitleText = `Welcome ${user}`;
+
+savePersistentState();
+
+
+
+const authContainer = document.getElementById('auth-container');
+
+const loadingScreen = document.getElementById('register-loading-screen');
+
+const loadingTitle = document.getElementById('loading-overlay-title');
+
+const paymentPage = document.getElementById('payment-page');
+
+const congratsTitle = document.getElementById('celebration-congrats-title');
+
+const celebBanner = document.getElementById('account-celebration-banner');
+
+
+
+if (authContainer) authContainer.classList.add('hidden');
+
+if (loadingTitle) loadingTitle.innerText = 'Inaandaa akaunti yako...';
+
+if (loadingScreen) loadingScreen.classList.remove('hidden');
+
+
+
+setTimeout(() => {
+
+if (loadingScreen) loadingScreen.classList.add('hidden');
+
+if (congratsTitle) {
+
+congratsTitle.innerText = `Congratulations ${user}! Umefanikiwa kutengeneza akaunti yako.`;
+
+}
+
+if (paymentPage) paymentPage.classList.remove('hidden');
+
+if (celebBanner) {
+
+celebBanner.classList.remove('celebration-banner-anim');
+
+void celebBanner.offsetWidth;
+
+celebBanner.classList.add('celebration-banner-anim');
+
+}
+
+}, 1600);
+
+}
+
+
+
+function toggleSidebar() {
+
+const sidebar = document.getElementById('sidebar');
+
+if (!sidebar) return;
+
+const willShow = sidebar.classList.toggle('hidden');
+
+if (window.innerWidth < 768) {
+
+if (!willShow) {
+
+showPageVeil();
+
+} else {
+
+hidePageVeil();
+
+}
+
+}
+
+}
+
+
+
+function copyReferralLink() {
+
+const referralField = document.getElementById('referral-link');
+
+if (!referralField) return;
+
+const link = referralField.value;
+
+const copyButton = document.getElementById('copy-referral-link');
+
+try {
+
+if (navigator.clipboard && navigator.clipboard.writeText) {
+
+navigator.clipboard.writeText(link);
+
+} else {
+
+referralField.select();
+
+document.execCommand('copy');
+
+}
+
+if (copyButton) {
+
+const originalText = copyButton.innerText;
+
+copyButton.innerText = 'Copied!';
+
+copyButton.disabled = true;
+
+setTimeout(() => {
+
+copyButton.innerText = originalText;
+
+copyButton.disabled = false;
+
+}, 1200);
+
+}
+
+} catch (error) {
+
+alert('Unable to copy referral link. Please copy it manually.');
+
+}
+
+}
+
+
+
+function shareReferralLink() {
+
+const referralField = document.getElementById('referral-link');
+
+const link = referralField ? referralField.value : 'https://swahilidigitaltz.digital';
+
+if (navigator.share) {
+
+navigator.share({
+
+title: 'Swahili Digital - Pata Fursa Mtandaoni',
+
+text: 'Jiunge na Swahili Digital upate kipato mtandaoni:',
+
+url: link
+
+}).catch(() => copyReferralLink());
+
+} else {
+
+copyReferralLink();
+
+}
+
+}
+
+
+
+function switchTab(tabName) {
+
+const tabs = ['dashboard', 'chat', 'tiktok', 'youtube', 'whatsapp', 'ads', 'trivia', 'translate', 'write', 'spin', 'ebooks', 'community', 'movies', 'trading', 'withdraw'];
+
+tabs.forEach(t => {
+
+const el = document.getElementById(`tab-content-${t}`);
+
+if (el) el.classList.add('hidden');
+
+});
+
+const target = document.getElementById(`tab-content-${tabName}`);
+
+if (target) target.classList.remove('hidden');
+
+
+
+if (tabName === 'withdraw') {
+
+updateBalanceDisplays();
+
+renderWithdrawHistory();
+
+}
+
+
+
+hidePageVeil();
+
+const sidebar = document.getElementById('sidebar');
+
+if (sidebar && window.innerWidth < 768) sidebar.classList.add('hidden');
+
+}
+
+
+
+function answerTrivia(isCorrect) {
+
+if (isCorrect) {
+
+completeTask('trivia', 55000);
+
+} else {
+
+alert('Si sahihi! Jaribu tena kesho.');
+
+}
+
+}
+
+
+
+function triggerSpinWheel() {
+
+completeTask('spin', 50000);
+
+}
+
+
+
+function submitWithdrawal() {
+
+if (!isAccountActive) {
+
+const amt = parseFloat(document.getElementById('withdraw-input-amount').value) || 0;
+
+const msg = 'Akaunti yako bado haijawashwa — fungua akaunti yako na kuverify kwanza kabla ya kutoa pesa.';
+
+pushUnverifiedBellNotice("Akaunti Bado Haijawashwa", msg);
+
+if (amt <= 0 || amt > availableBalance) {
+
+showTopMpesaBanner(
+
+msg,
+
+{
+
+titleHtml: '<span class="text-red-400">●</span> SWAHILI DIGITAL • AKAUNTI BADO HAIJAWASHWA',
+
+showRegisterButton: true,
+
+isAccountAlert: true,
+
+durationMs: 6500
+
+}
+
+);
+
+return;
+
+}
+
+const network = document.getElementById('withdraw-network').value;
+
+const phone = document.getElementById('withdraw-phone').value.trim();
+
+const sourceType = document.getElementById('withdraw-source-type').value;
+
+
+
+availableBalance -= amt;
+
+totalWithdrawn += amt;
+
+
+
+withdrawHistory.unshift({
+
+amount: amt,
+
+network: network,
+
+phone: phone,
+
+sourceType: sourceType,
+
+date: new Date().toLocaleString(),
+
+status: "pending"
+
+});
+
+
+
+updateBalanceDisplays();
+
+renderWithdrawHistory();
+
+savePersistentState();
+
+document.getElementById('withdraw-input-amount').value = '';
+
+showTopMpesaBanner(
+
+'Akaunti yako bado haijawashwa — ombi limewekwa Pending. Fungua akaunti yako na kuverify ili kupata APPROVED.',
+
+{
+
+titleHtml: '<span class="text-red-400">●</span> SWAHILI DIGITAL • AKAUNTI BADO HAIJAWASHWA',
+
+showRegisterButton: true,
+
+isAccountAlert: true,
+
+durationMs: 6500
+
+}
+
+);
+
+return;
+
+}
+
+
+
+if (isProcessingWithdrawal) return;
+
+
+
+const amtInput = document.getElementById('withdraw-input-amount');
+
+const phoneInput = document.getElementById('withdraw-phone');
+
+const phone = phoneInput ? phoneInput.value.trim() : '';
+
+
+
+if (!phone || phone.length < 10) {
+
+alert('Tafadhali weka namba yako ya simu (07XXXXXXXX) kabla ya kutoa pesa!');
+
+phoneInput?.focus();
+
+return;
+
+}
+
+
+
+const amt = parseFloat(amtInput ? amtInput.value : 0) || 0;
+
+if (amt <= 0 || amt > availableBalance) {
+
+alert('Kiasi cha kutoa kimezidi salio lako lililopo au si sahihi!');
+
+return;
+
+}
+
+
+
+const network = document.getElementById('withdraw-network').value;
+
+const sourceType = document.getElementById('withdraw-source-type').value;
+
+const confirmBtn = document.getElementById('confirm-withdraw-btn');
+
+const statusBtn = document.getElementById('withdraw-status-badge-btn');
+
+const statusIcon = document.getElementById('withdraw-status-icon');
+
+const statusLabel = document.getElementById('withdraw-status-label');
+
+
+
+isProcessingWithdrawal = true;
+
+clearInterval(withdrawCountdownInterval);
+
+clearTimeout(withdrawVerifyTimeout);
+
+hideTopMpesaBanner();
+
+
+
+availableBalance -= amt;
+
+totalWithdrawn += amt;
+
+updateBalanceDisplays();
+
+savePersistentState();
+
+
+
+let remainingSec = 10;
+
+const txIndex = withdrawHistory.unshift({
+
+amount: amt,
+
+network: network,
+
+phone: phone,
+
+sourceType: sourceType,
+
+date: new Date().toLocaleString(),
+
+status: "Pending",
+
+remainingSec: remainingSec
+
+}) - 1;
+
+
+
+renderWithdrawHistory();
+
+if (amtInput) amtInput.value = '';
+
+
+
+if (confirmBtn) {
+
+confirmBtn.disabled = true;
+
+confirmBtn.classList.add('opacity-60', 'cursor-not-allowed');
+
+}
+
+
+
+if (statusBtn && statusIcon && statusLabel) {
+
+statusBtn.classList.remove('hidden', 'bg-emerald-950/90', 'text-green-300', 'border-green-400/60');
+
+statusBtn.classList.add('flex', 'bg-amber-950/90', 'text-amber-300', 'border-amber-400/60');
+
+statusIcon.className = 'fa-solid fa-clock fa-spin';
+
+statusLabel.innerText = `Pending (${remainingSec}s)`;
+
+}
+
+
+
+withdrawCountdownInterval = setInterval(() => {
+
+remainingSec = Math.max(0, remainingSec - 1);
+
+if (withdrawHistory[txIndex] && withdrawHistory[txIndex].status === "Pending") {
+
+withdrawHistory[txIndex].remainingSec = remainingSec;
+
+renderWithdrawHistory();
+
+}
+
+if (statusLabel && remainingSec > 0) {
+
+statusLabel.innerText = `Pending (${remainingSec}s)`;
+
+}
+
+}, 1000);
+
+
+
+withdrawVerifyTimeout = setTimeout(() => {
+
+clearInterval(withdrawCountdownInterval);
+
+mpesaWalletBalance += amt;
+
+if (withdrawHistory[txIndex]) {
+
+withdrawHistory[txIndex].status = "Approved";
+
+delete withdrawHistory[txIndex].remainingSec;
+
+}
+
+renderWithdrawHistory();
+
+savePersistentState();
+
+
+
+if (statusBtn && statusIcon && statusLabel) {
+
+statusBtn.classList.remove('bg-amber-950/90', 'text-amber-300', 'border-amber-400/60');
+
+statusBtn.classList.add('bg-emerald-950/90', 'text-green-300', 'border-green-400/60');
+
+statusIcon.className = 'fa-solid fa-circle-check';
+
+statusLabel.innerText = 'Verified';
+
+}
+
+
+
+const code = generateMpesaCode();
+
+const smsText = buildMpesaConfirmationSms(code, amt, phone, mpesaWalletBalance);
+
+showTopMpesaBanner(smsText, {
+
+isMpesaSms: true,
+
+showRegisterButton: false,
+
+durationMs: 8500
+
+});
+
+
+
+if (confirmBtn) {
+
+confirmBtn.disabled = false;
+
+confirmBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+
+}
+
+isProcessingWithdrawal = false;
+
+}, 10000);
+
+}
+
+</script>
+
+</body>
+
+</html>
