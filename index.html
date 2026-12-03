@@ -408,13 +408,49 @@ animation: timerTickPulse 1s ease-in-out infinite;
 
 <body class="bg-darkBg text-white min-h-screen text-[15px] leading-relaxed selection:bg-accentGold selection:text-darkBg">
 
+<a
+  href="https://wa.me/255799223490?text=Habari%20Swahili%20Digital%2C%20nahitaji%20msaada"
+  class="swahili-wa-btn"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="WhatsApp"
+>
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3.2 28.8l6.45-1.5A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.02 0-4-.54-5.73-1.56l-.41-.24-3.83.89.9-3.73-.27-.43A10.74 10.74 0 0 1 5.2 16C5.2 10.05 10.05 5.2 16 5.2S26.8 10.05 26.8 16 21.95 26.8 16 26.8zm5.92-8.05c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.12-1.14 2.72 0 1.6 1.17 3.15 1.33 3.37.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.13-.3-.22-.62-.38z"
+    />
+  </svg>
+</a>
 
+<style>
+  .swahili-wa-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #25d366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    z-index: 99999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
 
-<!-- VOICE NOTE YA MAELEKEZO (WEKA ./maelekezo.mp3 AU LINKI KWENYE WELCOME_VOICE_URL) -->
+  .swahili-wa-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
 
-<audio id="background-voice-audio" src="./maelekezo.mp3" preload="auto"></audio>
-
-
+  .swahili-wa-btn:active {
+    transform: scale(0.96);
+  }
+</style>
 
 <!-- SPLASH SCREEN -->
 
@@ -798,7 +834,7 @@ Sawa
 
 <label class="block text-xs sm:text-sm font-semibold text-gray-200">Majina Kamili (Full Name)</label>
 
-<input id="reg-fullname" type="text" required placeholder="Mfano: Robert Safari" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+<input id="reg-fullname" type="text" required placeholder="Mfano: Digital Safari" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
 
 </div>
 
@@ -810,7 +846,7 @@ Sawa
 
 <label class="block text-xs sm:text-sm font-semibold text-gray-200">Username</label>
 
-<input id="reg-user" type="text" required oninput="validateUsernameInput()" placeholder="Mfano: Swahili Digital TZ" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
+<input id="reg-user" type="text" required oninput="validateUsernameInput()" placeholder="Mfano: SwahiliDigital" class="w-full bg-[#18120B] border border-borderCol rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentGold">
 
 <p id="reg-username-error" class="text-xs text-red-400 mt-1 hidden"></p>
 
