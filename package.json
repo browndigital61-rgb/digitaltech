@@ -1,0 +1,17 @@
+{
+  "name": "digitaltech",
+  "version": "1.0.0",
+  "description": "Chat site digital application",
+  "main": "index.html",
+  "scripts": {
+    "dev": "echo 'This is a static HTML project. Open index.html in a browser or serve with a local server.'",
+    "build": "echo 'No build step required for static HTML.'",
+    "lint": "echo 'No linter configured.'"
+  },
+  "keywords": ["vercel", "speed-insights", "chat", "digital"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.12"
+  }
+}
