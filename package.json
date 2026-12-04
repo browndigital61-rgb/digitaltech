@@ -1,0 +1,24 @@
+{
+  "name": "swahili-digital",
+  "version": "1.0.0",
+  "description": "Swahili Digital - Pata Fursa Mtandaoni",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "echo \"No test suite configured\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/browndigital61-rgb/digitaltech.git"
+  },
+  "keywords": ["swahili", "digital", "chat", "pwa"],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/browndigital61-rgb/digitaltech/issues"
+  },
+  "homepage": "https://github.com/browndigital61-rgb/digitaltech#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
+  }
+}
